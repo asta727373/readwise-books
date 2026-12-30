@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ReadWise — Trilingual Learning Library</title>
+  <meta name="description" content="Read timeless educational classics in English, French, or Arabic with bilingual translations, audio playback, vocabulary cards, and quizzes." />
+  <meta name="application-name" content="ReadWise" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ReadWise" />
+  <meta name="theme-color" content="#1F4E5F" id="theme-color-meta" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-soft: #F0EDE6;
+      --border: #E5E0D5;
+      --fg: #1B1E23;
+      --muted: #606770;
+      --primary: #1F4E5F;
+      --primary-fg: #FFFFFF;
+      --success: #15803D;
+      --error: #B91C1C;
+      --shadow: 0 2px 10px rgba(20, 24, 31, 0.05);
+    }
+    [data-theme="sepia"] {
+      --bg: #F4ECD8;
+      --surface: #FBF6E9;
+      --surface-soft: #EDE2C8;
+      --border: #DFD2B5;
+      --fg: #342A1E;
+      --muted: #6E5E4A;
+      --primary: #7C4A1D;
+      --primary-fg: #FFFBF2;
+      --success: #2F6F44;
+      --error: #A63232;
+      --shadow: 0 2px 10px rgba(52, 42, 30, 0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #12161A;
+      --surface: #1B2127;
+      --surface-soft: #232B33;
+      --border: #2C3640;
+      --fg: #EDF1F5;
+      --muted: #9AA5B1;
+      --primary: #3B8EA5;
+      --primary-fg: #FFFFFF;
+      --success: #34D399;
+      --error: #F87171;
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; }
+    .hidden { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Layout */
+    .app-shell { min-height: 100vh; display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom, 16px); }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .topbar-inner {
+      max-width: 860px; margin: 0 auto; padding: 0 14px;
+      height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .main {
+      flex: 1; width: 100%; max-width: 860px; margin: 0 auto;
+      padding: 16px 14px 36px;
+    }
+    @media (min-width: 640px) {
+      .topbar-inner { padding: 0 24px; }
+      .main { padding: 24px 24px 48px; }
+    }
+
+    /* Header elements */
+    .left-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .right-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--primary); color: var(--primary-fg);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-title { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-sub { margin: 0; font-size: 12px; color: var(--muted); display: none; }
+    @media (min-width: 640px) { .brand-sub { display: block; } }
+
+    .pill-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--border); color: var(--fg);
+      transition: opacity 0.15s, transform 0.12s;
+    }
+    .pill-btn:active { transform: scale(0.96); }
+    .pill-btn.primary { background: var(--primary); color: var(--primary-fg); border-color: transparent; }
+    .pill-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .segmented {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: var(--surface); padding: 3px; border-radius: 11px; border: 1px solid var(--border);
+    }
+    .seg-btn {
+      padding: 5px 9px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      color: var(--muted); transition: background 0.15s, color 0.15s; white-space: nowrap;
+    }
+    .seg-btn.active { background: var(--primary); color: var(--primary-fg); }
+    .seg-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .theme-btn {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 15px;
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+    .stack-md { display: flex; flex-direction: column; gap: 16px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 10px; }
+
+    /* Install Banner */
+    .install-banner {
+      background: var(--primary); color: var(--primary-fg);
+      border-radius: 16px; padding: 13px 15px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap;
+    }
+    .install-banner-text { font-size: 13px; line-height: 1.45; flex: 1; min-width: 180px; }
+    .install-banner-btn {
+      padding: 8px 13px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      background: var(--primary-fg); color: var(--primary); flex-shrink: 0;
+    }
+    .install-dismiss { color: var(--primary-fg); opacity: 0.8; font-size: 16px; padding: 4px 6px; }
+
+    /* Hero Banner */
+    .hero {
+      padding: 18px; display: flex; flex-direction: column; gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .hero { flex-direction: row; align-items: center; justify-content: space-between; padding: 22px; }
+    }
+    .hero h2 { margin: 0 0 6px; font-size: 18px; font-weight: 700; line-height: 1.3; }
+    .hero p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .stats { display: flex; gap: 10px; flex-shrink: 0; }
+    .stat-box {
+      min-width: 78px; text-align: center; padding: 8px 12px; border-radius: 12px;
+      background: var(--bg); border: 1px solid var(--border);
+    }
+    .stat-num { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Search & Categories */
+    .search-input {
+      width: 100%; height: 42px; padding: 0 14px; border-radius: 13px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 14px; outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(31, 78, 95, 0.14); }
+    .chips-row { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+    .chip {
+      padding: 7px 13px; border-radius: 12px; font-size: 12px; font-weight: 600;
+      white-space: nowrap; background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); transition: all 0.15s;
+    }
+    .chip.active { background: var(--primary); color: var(--primary-fg); border-color: transparent; }
+
+    /* Books Grid */
+    .books-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 640px) { .books-grid { grid-template-columns: 1fr 1fr; gap: 16px; } }
+    .book-card {
+      padding: 14px; display: flex; gap: 14px; cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .book-card:hover { border-color: var(--primary); }
+    .book-card:active { transform: scale(0.99); }
+    .cover-sm {
+      width: 78px; height: 106px; border-radius: 11px; overflow: hidden; flex-shrink: 0;
+      box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.25);
+    }
+    .cover-lg {
+      width: 68px; height: 94px; border-radius: 11px; overflow: hidden; flex-shrink: 0;
+      box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.25);
+    }
+    @media (min-width: 640px) { .cover-lg { width: 82px; height: 112px; } }
+    .book-body { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .book-cat-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+    .book-title { margin: 2px 0 0; font-size: 15px; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .book-author { margin: 2px 0 0; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .book-tagline {
+      margin: 4px 0 0; font-size: 12px; color: var(--muted); line-height: 1.45;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .book-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
+    .progress-track { width: 100%; height: 5px; border-radius: 99px; background: var(--surface-soft); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
+
+    /* Reader View */
+    .reader-header { padding: 16px; }
+    @media (min-width: 640px) { .reader-header { padding: 20px; } }
+    .reader-top { display: flex; align-items: flex-start; gap: 14px; }
+    .reader-info { flex: 1; min-width: 0; }
+    .reader-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .reader-h2 { margin: 2px 0 4px; font-size: 18px; font-weight: 800; line-height: 1.3; }
+    .reader-progress-wrap { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .reader-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .settings-panel { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    .chapter-card { padding: 18px; }
+    @media (min-width: 640px) { .chapter-card { padding: 28px; } }
+    .chapter-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
+    }
+    .chapter-eyebrow { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .chapter-h3 { margin: 4px 0 0; font-size: 19px; font-weight: 800; line-height: 1.35; }
+
+    .reading-prose { display: flex; flex-direction: column; gap: 14px; }
+    [dir="ltr"] .reading-prose { line-height: 1.82; }
+    [dir="rtl"] .reading-prose { line-height: 2.02; }
+    .para-block {
+      padding: 10px 12px; margin: 0 -12px; border-radius: 12px; cursor: pointer;
+      transition: background 0.15s;
+    }
+    .para-block:hover { background: var(--surface-soft); }
+    .para-main { margin: 0; }
+    .para-sub {
+      margin: 10px 0 0; padding-top: 9px; border-top: 1px solid var(--border);
+      color: var(--muted); line-height: 1.75;
+    }
+    .sub-tag {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      padding: 1px 5px; border-radius: 5px; background: var(--surface-soft);
+      margin-inline-end: 6px;
+    }
+
+    .takeaway-box {
+      margin-top: 20px; padding: 14px 16px; border-radius: 14px;
+      background: var(--bg); border: 1px solid var(--border);
+    }
+    .takeaway-label { font-size: 12px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 6px; }
+    .takeaway-text { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.65; }
+    .takeaway-sub { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+    .chapter-nav {
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+
+    /* Vocab & Quiz */
+    .vocab-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .vocab-grid { grid-template-columns: 1fr 1fr; } }
+    .vocab-card {
+      text-align: start; padding: 15px; display: flex; flex-direction: column; gap: 8px;
+      transition: border-color 0.15s;
+    }
+    .vocab-card:hover { border-color: var(--primary); }
+    .vocab-word { font-size: 16px; font-weight: 800; }
+    .vocab-langs { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; font-weight: 600; color: var(--primary); }
+    .quiz-card { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .quiz-opt {
+      width: 100%; text-align: start; padding: 11px 14px; border-radius: 12px;
+      background: var(--bg); border: 1px solid var(--border); font-size: 13px; line-height: 1.45;
+      transition: border-color 0.15s;
+    }
+    .quiz-opt.correct { border-color: var(--success); background: rgba(21, 128, 61, 0.12); font-weight: 700; }
+    .quiz-opt.wrong { border-color: var(--error); background: rgba(185, 28, 28, 0.12); }
+
+    /* Modal for iOS install steps */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.55);
+      display: flex; align-items: flex-end; justify-content: center; padding: 14px;
+    }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; } }
+    .modal-sheet {
+      width: 100%; max-width: 440px; padding: 20px; border-radius: 20px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .modal-sheet h3 { margin: 0 0 8px; font-size: 17px; font-weight: 800; }
+    .modal-sheet ol { margin: 10px 0 16px; padding-inline-start: 20px; font-size: 14px; line-height: 1.75; color: var(--muted); }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="left-group">
+          <button id="back-btn" type="button" class="pill-btn hidden">
+            <span id="back-arrow" aria-hidden="true">←</span>
+            <span id="back-label">Library</span>
+          </button>
+          <div id="brand-block" class="brand">
+            <div class="brand-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <div>
+              <h1 id="app-title" class="brand-title">ReadWise</h1>
+              <p id="app-subtitle" class="brand-sub">Timeless Classics • Learn &amp; Grow</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="right-group">
+          <button id="theme-btn" type="button" class="theme-btn" title="Switch theme" aria-label="Switch theme">☀️</button>
+          <div class="segmented" role="group" aria-label="Language selector">
+            <button type="button" data-lang="en" class="seg-btn lang-btn">EN</button>
+            <button type="button" data-lang="fr" class="seg-btn lang-btn">FR</button>
+            <button type="button" data-lang="ar" class="seg-btn lang-btn">عربي</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- LIBRARY VIEW -->
+      <section id="library-view" class="stack-md fade-in">
+        <!-- Mobile Add-to-Home-Screen Banner -->
+        <div id="install-banner" class="install-banner">
+          <div id="install-banner-text" class="install-banner-text">Add ReadWise to your phone Home Screen to open it like an app.</div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button id="install-action-btn" type="button" class="install-banner-btn">Install App</button>
+            <button id="install-close-btn" type="button" class="install-dismiss" aria-label="Dismiss">✕</button>
+          </div>
+        </div>
+
+        <div class="card hero">
+          <div>
+            <h2 id="hero-heading"></h2>
+            <p id="hero-desc"></p>
+          </div>
+          <div class="stats">
+            <div class="stat-box">
+              <div id="stat-chapters" class="stat-num">0/21</div>
+              <div id="stat-chapters-label" class="stat-lbl">Chapters</div>
+            </div>
+            <div class="stat-box">
+              <div id="stat-saved" class="stat-num">0</div>
+              <div id="stat-saved-label" class="stat-lbl">Saved</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-sm">
+          <input id="search-input" type="search" class="search-input" placeholder="Search..." />
+          <div id="category-tabs" class="chips-row no-scrollbar"></div>
+        </div>
+
+        <div id="books-grid" class="books-grid"></div>
+
+        <div id="empty-state" class="card hidden" style="padding:40px 16px;text-align:center;">
+          <p id="empty-text" style="margin:0;font-size:14px;color:var(--muted);"></p>
+        </div>
+      </section>
+
+      <!-- READER VIEW -->
+      <section id="reader-view" class="stack-md hidden fade-in">
+        <div class="card reader-header">
+          <div class="reader-top">
+            <div id="reader-cover" class="cover-lg"></div>
+            <div class="reader-info">
+              <div class="reader-title-row">
+                <div style="min-width:0;">
+                  <div id="reader-category" style="font-size:12px;color:var(--muted);font-weight:600;"></div>
+                  <h2 id="reader-title" class="reader-h2"></h2>
+                  <div id="reader-author" style="font-size:13px;color:var(--muted);"></div>
+                </div>
+                <button id="bookmark-btn" type="button" class="pill-btn" aria-label="Bookmark" style="padding:8px;">
+                  <svg id="bookmark-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </button>
+              </div>
+              <div id="reader-meta" style="margin-top:6px;font-size:12px;color:var(--muted);"></div>
+            </div>
+          </div>
+          <div class="reader-progress-wrap">
+            <div class="book-meta-row" style="margin-bottom:6px;">
+              <span id="reader-progress-label" style="color:var(--muted);"></span>
+              <span id="reader-progress-pct" style="font-weight:700;">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="reader-progress-bar" class="progress-fill" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reader-bar">
+          <div class="segmented no-scrollbar" style="overflow-x:auto;">
+            <button type="button" data-tab="read" class="seg-btn reader-tab"></button>
+            <button type="button" data-tab="vocab" class="seg-btn reader-tab"></button>
+            <button type="button" data-tab="quiz" class="seg-btn reader-tab"></button>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button id="audio-btn" type="button" class="pill-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <span id="audio-label">Listen</span>
+            </button>
+            <button id="tools-toggle-btn" type="button" class="pill-btn">Aa</button>
+          </div>
+        </div>
+
+        <div id="reader-settings" class="card settings-panel hidden fade-in">
+          <div class="settings-row">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span id="bilingual-label" style="font-size:12px;font-weight:600;color:var(--muted);"></span>
+              <div class="segmented">
+                <button type="button" data-sublang="off" class="seg-btn sublang-btn">Off</button>
+                <button type="button" data-sublang="en" class="seg-btn sublang-btn">EN</button>
+                <button type="button" data-sublang="fr" class="seg-btn sublang-btn">FR</button>
+                <button type="button" data-sublang="ar" class="seg-btn sublang-btn">عربي</button>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span id="font-size-label" style="font-size:12px;font-weight:600;color:var(--muted);"></span>
+              <button id="font-dec-btn" type="button" class="pill-btn" style="padding:6px 10px;">A-</button>
+              <button id="font-inc-btn" type="button" class="pill-btn" style="padding:6px 10px;">A+</button>
+            </div>
+          </div>
+          <p id="bilingual-tip" style="margin:0;font-size:12px;color:var(--muted);line-height:1.5;"></p>
+        </div>
+
+        <!-- TAB READ -->
+        <div id="tab-read" class="stack-md">
+          <div id="chapter-pills" class="chips-row no-scrollbar"></div>
+          <article class="card chapter-card">
+            <div class="chapter-head">
+              <div style="min-width:0;">
+                <div id="chapter-eyebrow" class="chapter-eyebrow"></div>
+                <h3 id="chapter-title" class="chapter-h3"></h3>
+              </div>
+              <button id="quick-bilingual-btn" type="button" class="pill-btn" style="flex-shrink:0;"></button>
+            </div>
+
+            <div id="chapter-paragraphs" class="reading-prose"></div>
+
+            <div class="takeaway-box">
+              <div id="takeaway-label" class="takeaway-label"></div>
+              <p id="chapter-takeaway" class="takeaway-text"></p>
+              <p id="chapter-takeaway-sub" class="takeaway-sub hidden"></p>
+            </div>
+
+            <div class="chapter-nav">
+              <button id="prev-chapter-btn" type="button" class="pill-btn"></button>
+              <button id="mark-done-btn" type="button" class="pill-btn primary"></button>
+              <button id="next-chapter-btn" type="button" class="pill-btn"></button>
+            </div>
+          </article>
+        </div>
+
+        <!-- TAB VOCAB -->
+        <div id="tab-vocab" class="stack-sm hidden">
+          <div class="card" style="padding:16px;">
+            <h3 id="vocab-heading" style="margin:0 0 4px;font-size:15px;font-weight:700;"></h3>
+            <p id="vocab-desc" style="margin:0;font-size:12px;color:var(--muted);"></p>
+          </div>
+          <div id="vocab-list" class="vocab-grid"></div>
+        </div>
+
+        <!-- TAB QUIZ -->
+        <div id="tab-quiz" class="stack-sm hidden">
+          <div class="card" style="padding:16px;">
+            <h3 id="quiz-heading" style="margin:0 0 4px;font-size:15px;font-weight:700;"></h3>
+            <p id="quiz-desc" style="margin:0;font-size:12px;color:var(--muted);"></p>
+          </div>
+          <div id="quiz-list" class="stack-sm"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Install Guide Modal -->
+  <div id="install-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <h3 id="modal-title">Add ReadWise to Home Screen</h3>
+      <ol id="modal-steps"></ol>
+      <button id="modal-close-btn" type="button" class="pill-btn primary" style="width:100%;justify-content:center;padding:11px;">OK</button>
+    </div>
+  </div>
+
+  <script>
+    const UI = {
+      en: {
+        appTitle: "ReadWise",
+        appSubtitle: "Timeless Classics • Learn & Grow",
+        backLibrary: "Library",
+        heroHeading: "Read famous classics & learn every day",
+        heroDesc: "Read in English and switch to French or Arabic anytime — with paragraph-by-paragraph translation, audio, and vocabulary cards.",
+        statChapters: "Chapters",
+        statSaved: "Saved",
+        searchPlaceholder: "Search books, authors, or topics...",
+        emptyText: "No books found matching your filter.",
+        categories: {
+          all: "All Books",
+          mindset: "Mindset & Philosophy",
+          strategy: "Strategy & Leadership",
+          finance: "Work & Finance",
+          saved: "Saved"
+        },
+        readMinutes: "min read",
+        chaptersCount: "chapters",
+        completedBadge: "Done",
+        openBook: "Read",
+        continueBook: "Continue",
+        readingProgress: "Book progress",
+        tabRead: "Read",
+        tabVocab: "Vocabulary",
+        tabQuiz: "Quiz",
+        listen: "Listen",
+        stopListen: "Stop",
+        audioUnsupported: "Audio playback is not available in this browser.",
+        bilingualLabel: "Second language:",
+        off: "Off",
+        fontSizeLabel: "Text size:",
+        bilingualTip: "Tip: Turn on Arabic or French below each paragraph to learn English faster, or tap any paragraph to toggle its translation.",
+        quickTranslateOff: "Show AR/FR",
+        quickTranslateOn: "Hide translation",
+        chapterLabel: "Chapter",
+        takeawayLabel: "Key Lesson to Apply",
+        prevChapter: "Previous",
+        nextChapter: "Next",
+        markDone: "Mark Chapter Done",
+        chapterCompleted: "Completed ✓",
+        vocabHeading: "Key English Vocabulary",
+        vocabDesc: "Tap any word to hear its English pronunciation and see its French & Arabic meanings.",
+        quizHeading: "Quick Learning Quiz",
+        quizDesc: "Check your understanding of the core lessons from this book.",
+        quizCorrect: "Correct! Great takeaway.",
+        quizWrong: "Not quite — try another answer."
+      },
+      fr: {
+        appTitle: "ReadWise",
+        appSubtitle: "Classiques intemporels • Apprendre",
+        backLibrary: "Bibliothèque",
+        heroHeading: "Lisez des classiques célèbres et progressez chaque jour",
+        heroDesc: "Lisez en anglais et passez au français ou à l'arabe à tout moment — avec traduction par paragraphe, audio et vocabulaire.",
+        statChapters: "Chapitres",
+        statSaved: "Favoris",
+        searchPlaceholder: "Rechercher un livre, un auteur ou un thème...",
+        emptyText: "Aucun livre trouvé pour cette recherche.",
+        categories: {
+          all: "Tous",
+          mindset: "Mental & Philosophie",
+          strategy: "Stratégie & Leadership",
+          finance: "Travail & Finances",
+          saved: "Favoris"
+        },
+        readMinutes: "min",
+        chaptersCount: "chapitres",
+        completedBadge: "Terminé",
+        openBook: "Lire",
+        continueBook: "Continuer",
+        readingProgress: "Progression du livre",
+        tabRead: "Lecture",
+        tabVocab: "Vocabulaire",
+        tabQuiz: "Quiz",
+        listen: "Écouter",
+        stopListen: "Arrêter",
+        audioUnsupported: "La lecture audio n'est pas disponible dans ce navigateur.",
+        bilingualLabel: "Traduction sous le texte :",
+        off: "Désactivée",
+        fontSizeLabel: "Taille :",
+        bilingualTip: "Astuce : Affichez l'anglais ou l'arabe sous chaque paragraphe, ou touchez un paragraphe pour voir sa traduction.",
+        quickTranslateOff: "Traduction",
+        quickTranslateOn: "Masquer traduction",
+        chapterLabel: "Chapitre",
+        takeawayLabel: "Leçon clé à appliquer",
+        prevChapter: "Précédent",
+        nextChapter: "Suivant",
+        markDone: "Valider ce chapitre",
+        chapterCompleted: "Terminé ✓",
+        vocabHeading: "Vocabulaire anglais essentiel",
+        vocabDesc: "Touchez un mot pour écouter sa prononciation anglaise et voir sa traduction en français et en arabe.",
+        quizHeading: "Quiz rapide",
+        quizDesc: "Vérifiez votre compréhension des leçons principales de ce livre.",
+        quizCorrect: "Exact ! Excellente compréhension.",
+        quizWrong: "Pas tout à fait — essayez une autre réponse."
+      },
+      ar: {
+        appTitle: "ReadWise",
+        appSubtitle: "كتب خالدة للتعلم والتطوير",
+        backLibrary: "المكتبة",
+        heroHeading: "اقرأ كتباً مشهورة وتعلّم مهارات جديدة كل يوم",
+        heroDesc: "اقرأ بالإنجليزية وبدّل للفرنسية أو العربية في أي لحظة — مع ترجمة تحت كل فقرة، قراءة صوتية، ومفردات للتعلم.",
+        statChapters: "الفصول",
+        statSaved: "المحفوظة",
+        searchPlaceholder: "ابحث عن كتاب أو مؤلف أو موضوع...",
+        emptyText: "لا توجد كتب مطابقة لبحثك.",
+        categories: {
+          all: "كل الكتب",
+          mindset: "العقلية والفلسفة",
+          strategy: "الاستراتيجية والقيادة",
+          finance: "العمل والمال",
+          saved: "المحفوظة"
+        },
+        readMinutes: "دقائق",
+        chaptersCount: "فصول",
+        completedBadge: "مكتمل",
+        openBook: "اقرأ الآن",
+        continueBook: "متابعة",
+        readingProgress: "تقدم القراءة",
+        tabRead: "القراءة",
+        tabVocab: "المفردات",
+        tabQuiz: "اختبار",
+        listen: "استمع",
+        stopListen: "إيقاف",
+        audioUnsupported: "القراءة الصوتية غير متاحة في هذا المتصفح.",
+        bilingualLabel: "لغة الترجمة المساعدة:",
+        off: "إيقاف",
+        fontSizeLabel: "الخط:",
+        bilingualTip: "نصيحة: فعّل الترجمة لتظهر تحت كل فقرة أثناء القراءة بالإنجليزية، أو اضغط على أي فقرة لإظهار ترجمتها.",
+        quickTranslateOff: "إظهار الترجمة",
+        quickTranslateOn: "إخفاء الترجمة",
+        chapterLabel: "الفصل",
+        takeawayLabel: "الدرس العملي المستفاد",
+        prevChapter: "السابق",
+        nextChapter: "التالي",
+        markDone: "إنهاء الفصل",
+        chapterCompleted: "تمت القراءة ✓",
+        vocabHeading: "أهم المفردات الإنجليزية من الكتاب",
+        vocabDesc: "اضغط على أي كلمة لسماع نطقها بالإنجليزية ومراجعة معناها بالعربية والفرنسية.",
+        quizHeading: "اختبار سريع للفهم",
+        quizDesc: "اختبر مدى استيعابك للأفكار الأساسية في هذا الكتاب.",
+        quizCorrect: "إجابة صحيحة! أحسنت.",
+        quizWrong: "ليست هذه الإجابة — جرّب خياراً آخر."
+      }
+    };
+
+    const BOOKS = [
+      {
+        id: "meditations",
+        category: "mindset",
+        year: "180 AD",
+        minutes: 8,
+        palette: ["#1F4E5F", "#2E7D78", "#E6F4F1"],
+        motif: "pillar",
+        title: {
+          en: "Meditations",
+          fr: "Pensées pour moi-même",
+          ar: "التأملات"
+        },
+        author: {
+          en: "Marcus Aurelius",
+          fr: "Marc Aurèle",
+          ar: "ماركوس أوريليوس"
+        },
+        tagline: {
+          en: "Timeless Stoic reflections on calm focus, inner strength, and mastering what you can control.",
+          fr: "Réflexions stoïciennes sur le calme intérieur, la force mentale et la maîtrise de soi.",
+          ar: "تأملات رواقية خالدة حول الهدوء الذهني، القوة الداخلية، والتحكم فيما بيدك فقط."
+        },
+        chapters: [
+          {
+            title: {
+              en: "Control Your Mind, Not External Events",
+              fr: "Maîtrisez votre esprit, pas les événements",
+              ar: "تحكم في عقلك لا في الظروف الخارجية"
+            },
+            paragraphs: [
+              {
+                en: "Every day brings surprises, delays, and people who behave unfairly. Marcus Aurelius reminded himself each morning that peace does not come from forcing the world to behave perfectly. It comes from choosing how your mind interprets what happens.",
+                fr: "Chaque journée apporte des imprévus, des retards et des personnes injustes. Marc Aurèle se rappelait chaque matin que la paix ne vient pas d'un monde parfait, mais de la manière dont votre esprit interprète ce qui arrive.",
+                ar: "يحمل كل يوم مفاجآت وتأخيرات وأشخاصاً يتصرفون بغير إنصاف. كان ماركوس أوريليوس يذكّر نفسه كل صباح أن السلام النفسي لا يأتي من إجبار العالم على أن يكون مثالياً، بل من اختيارك لكيفية تفسير ما يحدث لك."
+              },
+              {
+                en: "When an obstacle appears, pause before reacting. Ask yourself one clear question: is this within my control? If it is not, energy spent complaining only weakens you. Redirect that same energy toward your attitude, your effort, and your next wise step.",
+                fr: "Lorsqu'un obstacle apparaît, faites une pause avant de réagir. Posez-vous une question simple : cela dépend-il de moi ? Si non, se plaindre vous affaiblit inutilement. Dirigez plutôt cette énergie vers votre attitude et votre prochaine action.",
+                ar: "عندما يظهر عائق أمامك، توقف لحظة قبل أن تردّ الفعل. اسأل نفسك سؤالاً واضحاً: هل هذا الأمر تحت سيطرتي؟ إن لم يكن كذلك، فإن طاقة الشكوى تُضعفك فقط. وجّه تلك الطاقة نحو موقفك، وجهدك، وخطوتك الحكيمة التالية."
+              }
+            ],
+            takeaway: {
+              en: "Separate every problem into two lists: what you can influence today, and what you must let go.",
+              fr: "Séparez chaque problème en deux catégories : ce que vous pouvez influencer aujourd'hui, et ce que vous devez lâcher prise.",
+              ar: "قسّم كل مشكلة إلى قائمتين: ما يمكنك التأثير فيه اليوم، وما يجب أن تتركه وتتصالح معه."
+            }
+          },
+          {
+            title: {
+              en: "Turn Obstacles Into Fuel",
+              fr: "Transformer les obstacles en tremplin",
+              ar: "حوّل العقبات إلى وقود للتقدم"
+            },
+            paragraphs: [
+              {
+                en: "Difficulties are not interruptions to a meaningful life; they are the training ground where character is built. Just as a strong flame turns wood into heat and light, a disciplined mind uses setbacks to practice patience, creativity, and courage.",
+                fr: "Les difficultés ne sont pas des interruptions d'une vie réussie ; elles sont le terrain d'entraînement du caractère. Comme une flamme vive transforme le bois en chaleur, un esprit discipliné utilise les revers pour développer patience et courage.",
+                ar: "الصعوبات ليست عوائق تقطع مسار الحياة الناجحة، بل هي ميدان التدريب الذي تُبنى فيه الشخصية. وكما تحوّل النار القوية الحطب إلى نور وحرارة، يستخدم العقل المنضبط الإخفاقات للتدرب على الصبر والإبداع والشجاعة."
+              },
+              {
+                en: "Whenever a plan fails, look closely at the hidden lesson inside the delay. Perhaps it reveals a weak assumption, pushes you to learn a better skill, or saves you from a bigger mistake later.",
+                fr: "Quand un plan échoue, cherchez la leçon cachée dans ce contretemps. Il révèle peut-être une erreur de départ, vous pousse à apprendre une nouvelle compétence ou vous évite une faute plus grave.",
+                ar: "كلما فشل تخطيط ما، ابحث جيداً عن الدرس المخفي داخل هذا التأخير. ربما يكشف لك افتراضاً خاطئاً، أو يدفعك لتعلم مهارة أفضل، أو يحميك من خطأ أكبر في المستقبل."
+              }
+            ],
+            takeaway: {
+              en: "When something blocks your path, ask: 'What skill can this challenge teach me right now?'",
+              fr: "Quand un obstacle bloque votre route, demandez-vous : « Quelle compétence ce défi peut-il m'apprendre maintenant ? »",
+              ar: "عندما يعترض طريقك عائق، اسأل نفسك: «ما هي المهارة التي يمكن أن يعلمني إياها هذا التحدي الآن؟»"
+            }
+          },
+          {
+            title: {
+              en: "Focus on Today's Essential Work",
+              fr: "Concentrez-vous sur l'essentiel d'aujourd'hui",
+              ar: "ركّز على العمل الجوهري لهذا اليوم"
+            },
+            paragraphs: [
+              {
+                en: "Many people waste hours worrying about distant futures or replaying old mistakes. Yet the only moment you truly possess is the present hour. Doing one honest, useful task well is worth more than endlessly planning ten.",
+                fr: "Beaucoup perdent des heures à s'inquiéter d'un futur lointain ou à ressasser le passé. Pourtant, le seul moment que vous possédez vraiment est l'instant présent. Bien accomplir une tâche utile vaut mieux que d'en planifier dix sans agir.",
+                ar: "يضيّع كثير من الناس ساعاتهم في القلق من مستقبل بعيد أو استرجاع أخطاء قديمة. مع أن اللحظة الوحيدة التي تملكها حقاً هي الساعة الحالية. إتقان مهمة واحدة نافعة خير من التخطيط الدائم لعشر مهام دون تنفيذ."
+              },
+              {
+                en: "Simplify your daily routine by cutting out unnecessary noise and gossip. Ask yourself before every commitment: 'Is this truly necessary?' Doing fewer things with higher quality brings both excellence and calm.",
+                fr: "Simplifiez votre quotidien en éliminant le bruit inutile. Demandez-vous avant chaque engagement : « Est-ce vraiment nécessaire ? » Faire moins de choses, mais mieux, apporte à la fois excellence et sérénité.",
+                ar: "بسّط يومك بالتخلص من الضجيج غير الضروري والانشغالات التافهة. اسأل نفسك قبل كل التزام: «هل هذا ضروري حقاً؟» إنجاز أمور أقل بجودة أعلى يجلب لك التميز وراحة البال معاً."
+              }
+            ],
+            takeaway: {
+              en: "Protect your morning for your single most meaningful task before checking distractions.",
+              fr: "Protégez votre matinée pour votre tâche la plus importante avant d'ouvrir les distractions.",
+              ar: "خصّص بداية صباحك لأهم مهمة في يومك قبل الانشغال بالملهيات."
+            }
+          }
+        ],
+        vocab: [
+          { word: "Obstacle", fr: "Obstacle", ar: "عائق / عقبة", note: { en: "Something that blocks progress", fr: "Ce qui empêche d'avancer", ar: "شيء يقف في طريق التقدم" } },
+          { word: "Resilience", fr: "Résilience", ar: "المرونة النفسية", note: { en: "Ability to recover from difficulty", fr: "Capacité à rebondir après un échec", ar: "القدرة على التعافي من الصعاب" } },
+          { word: "Disciplined", fr: "Discipliné", ar: "منضبط", note: { en: "Consistent and self-controlled", fr: "Constant et maître de soi", ar: "ملتزم ويتحكم في نفسه" } },
+          { word: "Essential", fr: "Essentiel", ar: "جوهري / أساسي", note: { en: "Absolutely necessary and important", fr: "Indispensable et prioritaire", ar: "ضروري جداً وذو أولوية" } }
+        ],
+        quiz: [
+          {
+            q: {
+              en: "According to Marcus Aurelius, where does real peace of mind come from?",
+              fr: "Selon Marc Aurèle, d'où vient la véritable paix de l'esprit ?",
+              ar: "بحسب ماركوس أوريليوس، من أين يأتي السلام النفسي الحقيقي؟"
+            },
+            options: [
+              { en: "Controlling how other people act", fr: "Contrôler le comportement des autres", ar: "التحكم في تصرفات الآخرين" },
+              { en: "Choosing how you respond and focus your mind", fr: "Choisir comment vous réagissez et orientez votre esprit", ar: "اختيار كيفية استجابتك وتوجيه عقلك" },
+              { en: "Avoiding every challenge in life", fr: "Éviter tous les défis de la vie", ar: "تجنب كل التحديات في الحياة" }
+            ],
+            answer: 1
+          },
+          {
+            q: {
+              en: "What question helps simplify a busy day?",
+              fr: "Quelle question aide à simplifier une journée chargée ?",
+              ar: "ما هو السؤال الذي يساعد على تبسيط يوم مزدحم؟"
+            },
+            options: [
+              { en: "Is this truly necessary?", fr: "Est-ce vraiment nécessaire ?", ar: "هل هذا ضروري حقاً؟" },
+              { en: "How can I do ten tasks at once?", fr: "Comment faire dix tâches à la fois ?", ar: "كيف أنجز عشر مهام في نفس اللحظة؟" },
+              { en: "Who should I blame for delays?", fr: "Qui blâmer pour les retards ?", ar: "من ألوم على التأخير؟" }
+            ],
+            answer: 0
+          }
+        ]
+      },
+      {
+        id: "art-of-war",
+        category: "strategy",
+        year: "500 BC",
+        minutes: 7,
+        palette: ["#7C2D12", "#B45309", "#FEF3C7"],
+        motif: "compass",
+        title: {
+          en: "The Art of War",
+          fr: "L'Art de la guerre",
+          ar: "فن الحرب"
+        },
+        author: {
+          en: "Sun Tzu",
+          fr: "Sun Tzu",
+          ar: "سون تزو"
+        },
+        tagline: {
+          en: "Ancient principles of smart planning, negotiation, and winning challenges without wasted effort.",
+          fr: "Principes anciens de planification, de stratégie et de réussite sans gaspiller son énergie.",
+          ar: "مبادئ خالدة في التخطيط الذكي، التفاوض، وتحقيق النجاح بأقل جهد ضائع."
+        },
+        chapters: [
+          {
+            title: {
+              en: "Win Through Preparation First",
+              fr: "Gagner d'abord par la préparation",
+              ar: "اربح المعركة بالتحضير المسبق"
+            },
+            paragraphs: [
+              {
+                en: "Sun Tzu taught that major outcomes are decided long before the moment of action. Careful thinkers study the terrain, measure their resources, and spot risks early. Reckless people rush into projects hoping luck will save them.",
+                fr: "Sun Tzu enseignait que les grands résultats se décident bien avant l'action. Les stratèges analysent le terrain, évaluent leurs ressources et repèrent les risques tôt, tandis que les imprudents comptent sur la chance.",
+                ar: "علّم سون تزو أن النتائج الكبرى تُحسم قبل لحظة التنفيذ بوقت طويل. فالمفكر الذكي يدرس الواقع جيداً، ويحسب موارده، ويكتشف المخاطر مبكراً، بينما يندفع المتسرع أملاً في أن ينقذه الحظ."
+              },
+              {
+                en: "In study, career, or business, one quiet hour of structured planning often saves ten hours of stressful fixes. Clarity before starting is one of the strongest competitive advantages you can build.",
+                fr: "Dans les études, le travail ou les affaires, une heure de planification calme évite souvent dix heures de corrections stressantes. La clarté avant d'agir est un avantage décisif.",
+                ar: "في الدراسة أو العمل أو التجارة، ساعة واحدة من التخطيط الهادئ والمنظم توفّر عليك عشر ساعات من التصحيح المتوتر. الوضوح قبل البداية هو أقوى ميزة تنافسية يمكنك امتلاكها."
+              }
+            ],
+            takeaway: {
+              en: "Never start an important project blindly — write down your goal, resources, and top two risks first.",
+              fr: "Ne lancez jamais un projet important à l'aveugle : notez d'abord votre objectif, vos moyens et deux risques majeurs.",
+              ar: "لا تبدأ أي مشروع مهم بشكل عشوائي — اكتب هدفك ومواردك وأهم خطرين محتملين قبل الانطلاق."
+            }
+          },
+          {
+            title: {
+              en: "Know Yourself and Your Environment",
+              fr: "Se connaître soi-même et son environnement",
+              ar: "اعرف نفسك واعرف محيطك جيداً"
+            },
+            paragraphs: [
+              {
+                en: "Accurate self-awareness protects you from both arrogance and fear. Understanding your real strengths tells you where to compete; admitting your weaknesses shows you what to learn or delegate.",
+                fr: "Une bonne connaissance de soi protège autant de l'arrogance que de la peur. Connaître vos forces vous indique où exceller ; reconnaître vos faiblesses montre quoi apprendre ou déléguer.",
+                ar: "الوعي الصادق بالذات يحميك من الغرور ومن الخوف معاً. فمعرفة نقاط قوتك الحقيقية تدلّك على المكان الذي تتفوق فيه، والاعتراف بنقاط ضعفك يريك ما يجب أن تتعلمه أو تستعين فيه بغيرك."
+              },
+              {
+                en: "Equally important is understanding the landscape around you: customer needs, market shifts, and how other people think. Decisions grounded in facts always outperform guesses.",
+                fr: "Il est tout aussi essentiel de comprendre votre environnement : les besoins réels, les évolutions et la façon dont les autres pensent. Les décisions fondées sur les faits surpassent toujours les suppositions.",
+                ar: "وبنفس الأهمية يأتي فهم المحيط من حولك: احتياجات الناس، تغيّرات السوق، وطريقة تفكير الآخرين. القرارات المبنية على الحقائق تتفوق دائماً على التخمينات."
+              }
+            ],
+            takeaway: {
+              en: "Write a short honest list of your top 3 strengths and 2 skills you want to improve this month.",
+              fr: "Faites une liste honnête de vos 3 points forts et de 2 compétences à améliorer ce mois-ci.",
+              ar: "اكتب قائمة صريحة بأقوى 3 مهارات لديك، ومهارتين تريد تطويرهما هذا الشهر."
+            }
+          },
+          {
+            title: {
+              en: "Adapt Like Water",
+              fr: "S'adapter avec la souplesse de l'eau",
+              ar: "تكيّف بمرونة كالماء"
+            },
+            paragraphs: [
+              {
+                en: "Water has no rigid shape; it flows around rocks and follows the slope of the land. In the same way, wise leaders stay firm on their core purpose while remaining flexible about their methods.",
+                fr: "L'eau n'a pas de forme rigide ; elle contourne les rochers et suit la pente du terrain. De même, les bons leaders restent fermes sur leur objectif mais flexibles dans leurs méthodes.",
+                ar: "ليس للماء شكل جامد؛ فهو يلتف حول الصخور ويتبع انحدار الأرض. وبنفس الطريقة، يظل القائد الحكيم ثابتاً على هدفه الأساسي، لكنه مرن في وسائله وأساليبه."
+              },
+              {
+                en: "When circumstances shift, clinging stubbornly to an outdated tactic wastes time. Watch feedback closely, adjust smoothly, and look for openings where others see only closed doors.",
+                fr: "Quand la situation change, s'entêter dans une vieille méthode fait perdre du temps. Observez les retours, ajustez votre approche et cherchez des opportunités là où d'autres voient des impasses.",
+                ar: "عندما تتغير الظروف، فإن التمسك العنيد بخطة قديمة يضيّع الوقت. راقب النتائج بدقة، عدّل طريقتك بسلاسة، وابحث عن الفرص حيث يرى الآخرون أبواباً مغلقة."
+              }
+            ],
+            takeaway: {
+              en: "Keep your goal clear, but treat your first plan as a draft you can improve as you learn.",
+              fr: "Gardez votre objectif clair, mais considérez votre premier plan comme une version à ajuster en apprenant.",
+              ar: "اجعل هدفك واضحاً، لكن تعامل مع خطتك الأولى كمسودة قابلة للتطوير كلما تعلمت أكثر."
+            }
+          }
+        ],
+        vocab: [
+          { word: "Strategy", fr: "Stratégie", ar: "استراتيجية", note: { en: "A thoughtful long-term plan", fr: "Un plan réfléchi à long terme", ar: "خطة مدروسة بعيدة المدى" } },
+          { word: "Resources", fr: "Ressources", ar: "موارد", note: { en: "Time, tools, money, or skills available", fr: "Temps, outils, argent ou compétences", ar: "الوقت والأدوات والمال والمهارات المتاحة" } },
+          { word: "Flexible", fr: "Flexible / Souple", ar: "مرن", note: { en: "Able to adapt easily to change", fr: "Capable de s'adapter au changement", ar: "قادر على التكيف مع المتغيرات" } },
+          { word: "Advantage", fr: "Avantage", ar: "ميزة", note: { en: "A condition that puts you ahead", fr: "Un atout qui donne de l'avance", ar: "عامل يمنحك أفضلية وتقدماً" } }
+        ],
+        quiz: [
+          {
+            q: {
+              en: "Why does Sun Tzu compare a great strategist to water?",
+              fr: "Pourquoi Sun Tzu compare-t-il un bon stratège à l'eau ?",
+              ar: "لماذا يشبّه سون تزو الاستراتيجي الناجح بالماء؟"
+            },
+            options: [
+              { en: "Because water adapts smoothly to the shape of its path", fr: "Parce que l'eau s'adapte avec souplesse au terrain", ar: "لأن الماء يتكيف بسلاسة مع طبيعة الطريق" },
+              { en: "Because water never moves forward", fr: "Parce que l'eau n'avance jamais", ar: "لأن الماء لا يتحرك للأمام" },
+              { en: "Because water ignores obstacles completely", fr: "Parce que l'eau ignore complètement les obstacles", ar: "لأن الماء يتجاهل العقبات تماماً" }
+            ],
+            answer: 0
+          },
+          {
+            q: {
+              en: "What saves the most wasted effort before starting a project?",
+              fr: "Qu'est-ce qui évite le plus d'efforts inutiles avant un projet ?",
+              ar: "ما الذي يوفّر أكبر قدر من الجهد الضائع قبل بدء أي مشروع؟"
+            },
+            options: [
+              { en: "Rushing immediately without checking risks", fr: "Se précipiter sans vérifier les risques", ar: "الاندفاع فوراً دون دراسة المخاطر" },
+              { en: "Careful preparation and honest evaluation", fr: "Une préparation soignée et une évaluation honnête", ar: "التحضير الدقيق والتقييم الصادق" },
+              { en: "Waiting forever for perfect luck", fr: "Attendre indéfiniment la chance parfaite", ar: "انتظار الحظ المثالي إلى الأبد" }
+            ],
+            answer: 1
+          }
+        ]
+      },
+      {
+        id: "as-a-man-thinketh",
+        category: "mindset",
+        year: "1903",
+        minutes: 7,
+        palette: ["#1E3A5F", "#2563EB", "#DBEAFE"],
+        motif: "seed",
+        title: {
+          en: "As a Man Thinketh",
+          fr: "Tel un homme pense",
+          ar: "كما يفكر الإنسان"
+        },
+        author: {
+          en: "James Allen",
+          fr: "James Allen",
+          ar: "جيمس ألين"
+        },
+        tagline: {
+          en: "A concise classic showing how daily thoughts quietly shape habits, character, and life results.",
+          fr: "Un classique concis qui montre comment nos pensées quotidiennes façonnent nos habitudes et nos résultats.",
+          ar: "كتاب كلاسيكي موجز يوضح كيف تشكّل أفكارك اليومية عاداتك وشخصيتك ونتائج حياتك."
+        },
+        chapters: [
+          {
+            title: {
+              en: "Your Mind Is a Garden",
+              fr: "Votre esprit est un jardin",
+              ar: "عقلك يشبه الحديقة"
+            },
+            paragraphs: [
+              {
+                en: "James Allen compares the human mind to a garden that can either be cultivated with care or left wild. If you do not intentionally plant useful, constructive thoughts, weeds of doubt, envy, and distraction will naturally grow on their own.",
+                fr: "James Allen compare l'esprit humain à un jardin que l'on peut cultiver avec soin ou laisser à l'abandon. Si vous ne semez pas intentionnellement des pensées constructives, les mauvaises herbes du doute et de la distraction pousseront d'elles-mêmes.",
+                ar: "يشبّه جيمس ألين العقل البشري بحديقة يمكن العناية بها أو تركها مهملة. فإذا لم تزرع فيها عمداً أفكاراً نافعة وبنّاءة، فستنمو فيها تلقائياً أعشاب الشك والغيرة والتشتت."
+              },
+              {
+                en: "Notice what you feed your mind each day: the conversations you join, the media you consume, and the stories you repeat to yourself. Small mental habits gradually turn into visible actions.",
+                fr: "Observez ce qui nourrit votre esprit chaque jour : vos conversations, ce que vous regardez et ce que vous vous répétez. De petites habitudes mentales deviennent peu à peu des actions concrètes.",
+                ar: "انتبه لما تغذّي به عقلك كل يوم: المحادثات التي تخوضها، المحتوى الذي تتابعه، والكلام الذي تكرره لنفسك. العادات الذهنية الصغيرة تتحول تدريجياً إلى أفعال ملموسة."
+              }
+            ],
+            takeaway: {
+              en: "Replace one daily negative habit — like doomscrolling — with 10 minutes of reading or reflection.",
+              fr: "Remplacez une habitude négative quotidienne par 10 minutes de lecture ou de réflexion.",
+              ar: "استبدل عادة يومية سلبية مثل التصفح العشوائي بـ 10 دقائق من القراءة أو التأمل."
+            }
+          },
+          {
+            title: {
+              en: "Link Thought to Clear Purpose",
+              fr: "Relier la pensée à un objectif clair",
+              ar: "اربط التفكير بهدف واضح"
+            },
+            paragraphs: [
+              {
+                en: "Intelligence without direction scatters its power. Without a central goal, people drift from one distraction to another and wonder why months pass without progress.",
+                fr: "L'intelligence sans direction disperse sa force. Sans objectif central, on dérive d'une distraction à l'autre en se demandant pourquoi les mois passent sans progrès.",
+                ar: "الذكاء بدون اتجاه يبدّد طاقته. فمن دون هدف مركزي واضح، ينجرف الإنسان من ملهى إلى آخر ثم يتساءل لماذا تمر الشهور دون تقدم حقيقي."
+              },
+              {
+                en: "Choose one worthwhile goal that genuinely matters to you — mastering English, building a craft, or improving your health — and organize your daily choices around it. Even modest daily effort compounds rapidly when pointed in one direction.",
+                fr: "Choisissez un objectif qui compte vraiment pour vous — maîtriser l'anglais, développer un métier ou améliorer votre santé — et alignez vos choix quotidiens dessus. Un effort modeste mais régulier produit vite de grands résultats.",
+                ar: "اختر هدفاً نبيلاً يهمك حقاً — مثل إتقان الإنجليزية، أو بناء مهارة مهنية، أو تحسين صحتك — ونظّم اختياراتك اليومية حوله. الجهد اليومي البسيط يتضاعف بسرعة عندما يسير في اتجاه واحد."
+              }
+            ],
+            takeaway: {
+              en: "Pick one 90-day skill goal and dedicate 20 uninterrupted minutes to it every day.",
+              fr: "Choisissez une compétence à développer sur 90 jours et consacrez-y 20 minutes par jour.",
+              ar: "حدد مهارة واحدة تتعلمها خلال 90 يوماً وخصص لها 20 دقيقة يومياً دون انقطاع."
+            }
+          },
+          {
+            title: {
+              en: "Calmness Is a Sign of Strength",
+              fr: "Le calme est un signe de force",
+              ar: "الهدوء علامة على القوة"
+            },
+            paragraphs: [
+              {
+                en: "People often mistake loudness or constant urgency for strength. In reality, serenity comes from long practice in self-control. A calm person thinks clearly under pressure and earns the trust of everyone around them.",
+                fr: "On confond souvent l'agitation avec la force. En réalité, la sérénité naît d'une longue maîtrise de soi. Une personne calme réfléchit clairement sous pression et inspire naturellement confiance.",
+                ar: "غالباً ما يخلط الناس بين الصوت العالي والعجلة الدائمة وبين القوة. في الحقيقة، تنبع السكينة من تدريب طويل على ضبط النفس. الشخص الهادئ يفكر بوضوح تحت الضغط ويكسب ثقة كل من حوله."
+              },
+              {
+                en: "The more you master your impulses — anger, impatience, and fear — the more energy remains available to create, learn, and serve others well.",
+                fr: "Plus vous maîtrisez vos impulsions — colère, impatience et peur — plus il vous reste d'énergie pour créer, apprendre et aider les autres.",
+                ar: "كلما زادت قدرتك على ضبط انفعالاتك — كالغضب والاستعجال والخوف — بقيت لديك طاقة أكبر للإبداع والتعلم ونفع الآخرين."
+              }
+            ],
+            takeaway: {
+              en: "Take three slow breaths before replying to a stressful message or heated argument.",
+              fr: "Prenez trois respirations lentes avant de répondre à un message stressant ou à une discussion tendue.",
+              ar: "خذ ثلاثة أنفاس بطيئة قبل الرد على رسالة مستفزة أو نقاش متوتر."
+            }
+          }
+        ],
+        vocab: [
+          { word: "Cultivate", fr: "Cultiver", ar: "يزرع / ينمّي", note: { en: "To develop carefully over time", fr: "Développer avec soin dans le temps", ar: "يطوّر شيئاً بعناية مع الوقت" } },
+          { word: "Purpose", fr: "But / Objectif", ar: "هدف / غاية", note: { en: "A clear reason for your actions", fr: "Une raison claire qui guide vos actes", ar: "غاية واضحة توجّه أفعالك" } },
+          { word: "Serenity", fr: "Sérénité", ar: "سكينة / طمأنينة", note: { en: "State of calm and peaceful clarity", fr: "État de calme et de clarté mentale", ar: "حالة من الهدوء والصفاء الذهني" } },
+          { word: "Compound", fr: "S'accumuler", ar: "يتضاعف / يتراكم", note: { en: "To grow stronger step by step", fr: "Grandir de plus en plus vite avec le temps", ar: "ينمو ويزداد أثره مع الاستمرار" } }
+        ],
+        quiz: [
+          {
+            q: {
+              en: "What happens to the 'garden of the mind' if you leave it untended?",
+              fr: "Qu'arrive-t-il au « jardin de l'esprit » si on le laisse sans soin ?",
+              ar: "ماذا يحدث لـ «حديقة العقل» إذا تُركت دون عناية؟"
+            },
+            options: [
+              { en: "Only helpful ideas grow automatically", fr: "Seules les idées utiles poussent seules", ar: "تنمو الأفكار المفيدة وحدها تلقائياً" },
+              { en: "Weeds of doubt and distraction take over", fr: "Les mauvaises herbes du doute et de la distraction l'envahissent", ar: "تنتشر فيها أعشاب الشك والتشتت" },
+              { en: "Nothing ever changes", fr: "Rien ne change jamais", ar: "لا يتغير شيء أبداً" }
+            ],
+            answer: 1
+          },
+          {
+            q: {
+              en: "What makes daily effort produce big results over time?",
+              fr: "Qu'est-ce qui permet à un effort quotidien de produire de grands résultats ?",
+              ar: "ما الذي يجعل الجهد اليومي يحقق نتائج كبيرة مع الوقت؟"
+            },
+            options: [
+              { en: "Linking consistent effort to one clear purpose", fr: "Relier l'effort régulier à un objectif clair", ar: "ربط الجهد المستمر بهدف واحد واضح" },
+              { en: "Changing direction every two days", fr: "Changer de direction tous les deux jours", ar: "تغيير الاتجاه كل يومين" },
+              { en: "Working only when you feel lucky", fr: "Travailler seulement quand on a de la chance", ar: "العمل فقط عند الشعور بالحماس" }
+            ],
+            answer: 0
+          }
+        ]
+      },
+      {
+        id: "way-to-wealth",
+        category: "finance",
+        year: "1758",
+        minutes: 8,
+        palette: ["#14532D", "#15803D", "#DCFCE7"],
+        motif: "coins",
+        title: {
+          en: "The Way to Wealth",
+          fr: "La Science du Bonhomme Richard",
+          ar: "الطريق إلى الثروة"
+        },
+        author: {
+          en: "Benjamin Franklin",
+          fr: "Benjamin Franklin",
+          ar: "بنجامين فرانكلين"
+        },
+        tagline: {
+          en: "Practical wisdom on saving money, valuing time, avoiding debt, and building steady financial freedom.",
+          fr: "Sagesse pratique sur l'épargne, la valeur du temps, la prudence face aux dettes et la liberté financière.",
+          ar: "حكمة عملية حول الادخار، قيمة الوقت، تجنب الديون، وبناء الاستقلال المالي بخطوات ثابتة."
+        },
+        chapters: [
+          {
+            title: {
+              en: "Guard Small Leaks in Your Budget",
+              fr: "Surveillez les petites fuites dans votre budget",
+              ar: "احذر التسريبات الصغيرة في ميزانيتك"
+            },
+            paragraphs: [
+              {
+                en: "Benjamin Franklin observed that most financial trouble does not start with one giant mistake — it starts with dozens of tiny, unnoticed expenses. A small leak, if ignored, can sink a large ship.",
+                fr: "Benjamin Franklin remarquait que la plupart des difficultés financières ne viennent pas d'une seule grosse erreur, mais de dizaines de petites dépenses répétées. Une petite fuite ignorée finit par couler un grand navire.",
+                ar: "لاحظ بنجامين فرانكلين أن معظم المشاكل المالية لا تبدأ بخطأ واحد ضخم، بل بعشرات المصاريف الصغيرة التي لا ننتبه لها. فثقب صغير في السفينة، إذا أُهمل، قد يغرق سفينة كبيرة."
+              },
+              {
+                en: "Before buying something tempting, pause and ask whether you truly need it or simply want a quick feeling of excitement. Buying things you do not need slowly forces you to sacrifice things you truly value.",
+                fr: "Avant un achat impulsif, demandez-vous si vous en avez vraiment besoin ou si vous cherchez juste un plaisir rapide. Acheter le superflu finit par vous priver de l'essentiel.",
+                ar: "قبل شراء شيء مغرٍ، توقف واسأل نفسك: هل أحتاجه فعلاً أم أبحث فقط عن شعور سريع بالمتعة؟ شراء ما لا تحتاج إليه يجبرك تدريجياً على التضحية بما هو مهم حقاً."
+              }
+            ],
+            takeaway: {
+              en: "Track every expense for seven days — awareness alone immediately cuts unnecessary spending.",
+              fr: "Notez toutes vos dépenses pendant sept jours : la prise de conscience réduit aussitôt le gaspillage.",
+              ar: "سجّل جميع مصاريفك لمدة سبعة أيام — مجرد الوعي بها يقلّل المصاريف الزائدة فوراً."
+            }
+          },
+          {
+            title: {
+              en: "Treat Time as Your Most Precious Currency",
+              fr: "Considérez le temps comme votre bien le plus précieux",
+              ar: "تعامل مع الوقت كأغلى عملة تملكها"
+            },
+            paragraphs: [
+              {
+                en: "Lost money can often be earned again, but a wasted hour never returns. Franklin emphasized that consistency beats bursts of frantic work. Waking up with a clear plan turns ordinary days into extraordinary progress.",
+                fr: "L'argent perdu peut souvent être regagné, mais une heure gaspillée ne revient jamais. Franklin soulignait que la régularité bat les élans ponctuels. Commencer sa journée avec un plan clair transforme des jours ordinaires en vrai progrès.",
+                ar: "المال المفقود يمكن تعويضه غالباً، لكن الساعة الضائعة لا تعود أبداً. أكد فرانكلين أن الاستمرارية تتفوق على الحماس المؤقت. بدء اليوم بخطة واضحة يحوّل الأيام العادية إلى إنجازات كبيرة."
+              },
+              {
+                en: "Protect yourself from procrastination: putting off an easy task today turns it into a heavy burden tomorrow. Finish your essential work early so your rest is truly peaceful.",
+                fr: "Protégez-vous de la procrastination : reporter une tâche simple aujourd'hui la transforme en fardeau demain. Terminez vos priorités tôt afin que votre repos soit vraiment serein.",
+                ar: "احمِ نفسك من التسويف: تأجيل مهمة بسيطة اليوم يحوّلها إلى عبء ثقيل غداً. أنجز أولوياتك مبكراً ليكون وقت راحتك هادئاً وممتعاً حقاً."
+              }
+            ],
+            takeaway: {
+              en: "Write tomorrow's top 3 tasks before going to sleep so you start the morning with momentum.",
+              fr: "Écrivez vos 3 priorités de demain avant de dormir pour démarrer la matinée avec élan.",
+              ar: "اكتب أهم 3 مهام ليوم الغد قبل النوم حتى تبدأ صباحك بنشاط ووضوح."
+            }
+          },
+          {
+            title: {
+              en: "Invest in Knowledge First",
+              fr: "Investissez d'abord dans la connaissance",
+              ar: "استثمر في المعرفة والمهارات أولاً"
+            },
+            paragraphs: [
+              {
+                en: "Tools wear out and trends change, but real skills stay with you wherever you go. Franklin believed that investing time and effort into learning pays the highest return of any investment.",
+                fr: "Les outils s'usent et les modes passent, mais les vraies compétences restent avec vous partout. Franklin croyait qu'investir dans l'apprentissage offre le meilleur rendement qui soit.",
+                ar: "الأدوات تبلى والموضات تتغير، لكن المهارات الحقيقية تبقى معك أينما ذهبت. كان فرانكلين يؤمن بأن استثمار الوقت والجهد في التعلم يعطي أعلى عائد بين كل الاستثمارات."
+              },
+              {
+                en: "Combine steady saving with continuous skill-building. Avoid borrowing for luxuries, keep an emergency reserve, and grow your ability to solve useful problems for others.",
+                fr: "Combinez une épargne régulière avec l'apprentissage continu. Évitez les dettes pour le superflu, gardez une réserve de sécurité et développez votre capacité à résoudre des problèmes utiles.",
+                ar: "اجمع بين الادخار المنتظم وتطوير مهاراتك باستمرار. تجنب الاقتراض للكماليات، واحتفظ بمبلغ احتياطي للطوارئ، وطوّر قدرتك على حل مشاكل حقيقية للناس."
+              }
+            ],
+            takeaway: {
+              en: "Save a fixed small percentage of every income first, and invest part of your week in learning a valuable skill.",
+              fr: "Épargnez d'abord un petit pourcentage fixe de chaque revenu, et investissez chaque semaine dans une compétence utile.",
+              ar: "ادّخر نسبة ثابتة وبسيطة من كل دخل فور استلامه، واستثمر جزءاً من أسبوعك في تعلم مهارة مطلوبة."
+            }
+          }
+        ],
+        vocab: [
+          { word: "Budget", fr: "Budget", ar: "ميزانية", note: { en: "A plan for income and spending", fr: "Un plan pour gérer revenus et dépenses", ar: "خطة لتنظيم الدخل والمصاريف" } },
+          { word: "Procrastination", fr: "Procrastination", ar: "التسويف / التأجيل", note: { en: "Delaying tasks you should do now", fr: "Reporter ce que l'on devrait faire", ar: "تأجيل المهام المطلوبة دون مبرر" } },
+          { word: "Consistency", fr: "Régularité", ar: "الاستمرارية", note: { en: "Showing up steadily over time", fr: "Agir de façon constante dans le temps", ar: "المواظبة والالتزام بثبات" } },
+          { word: "Reserve", fr: "Réserve", ar: "احتياطي", note: { en: "Money kept safe for emergencies", fr: "Argent mis de côté pour les imprévus", ar: "مبلغ يُحفظ للطوارئ" } }
+        ],
+        quiz: [
+          {
+            q: {
+              en: "What does Franklin's 'small leak' metaphor warn us about?",
+              fr: "De quoi nous avertit la métaphore de la « petite fuite » ?",
+              ar: "ممّا تحذّرنا استعارة «الثقب الصغير في السفينة»؟"
+            },
+            options: [
+              { en: "Small repeated expenses can quietly drain your savings", fr: "De petites dépenses répétées peuvent vider votre épargne", ar: "المصاريف الصغيرة المتكررة قد تستنزف مدخراتك بصمت" },
+              { en: "You should never spend money on learning", fr: "Il ne faut jamais dépenser pour apprendre", ar: "يجب ألا تنفق مالاً على التعلم" },
+              { en: "Only big investments matter", fr: "Seuls les gros achats comptent", ar: "فقط المشتريات الكبيرة هي التي تؤثر" }
+            ],
+            answer: 0
+          },
+          {
+            q: {
+              en: "According to Franklin, what investment pays the best long-term return?",
+              fr: "Selon Franklin, quel investissement offre le meilleur rendement durable ?",
+              ar: "بحسب فرانكلين، ما هو الاستثمار الذي يحقق أفضل عائد على المدى الطويل؟"
+            },
+            options: [
+              { en: "Borrowing money for luxuries", fr: "Emprunter pour des objets de luxe", ar: "الاقتراض لشراء الكماليات" },
+              { en: "Investing in knowledge and useful skills", fr: "Investir dans la connaissance et les compétences", ar: "الاستثمار في المعرفة والمهارات النافعة" },
+              { en: "Following short-lived trends", fr: "Suivre des modes passagères", ar: "اتّباع الصيحات المؤقتة" }
+            ],
+            answer: 1
+          }
+        ]
+      },
+      {
+        id: "nicomachean-ethics",
+        category: "mindset",
+        year: "340 BC",
+        minutes: 8,
+        palette: ["#3730A3", "#4F46E5", "#E0E7FF"],
+        motif: "balance",
+        title: {
+          en: "Nicomachean Ethics",
+          fr: "Éthique à Nicomaque",
+          ar: "الأخلاق إلى نيقوماخوس"
+        },
+        author: {
+          en: "Aristotle",
+          fr: "Aristote",
+          ar: "أرسطو"
+        },
+        tagline: {
+          en: "How daily habits shape excellence, why balance beats extremes, and what builds lasting fulfillment.",
+          fr: "Comment les habitudes forgent l'excellence, pourquoi l'équilibre dépasse les extrêmes et ce qui rend une vie épanouie.",
+          ar: "كيف تصنع العادات اليومية التميّز، ولماذا يتفوق التوازن على التطرف، وما سر السعادة العميقة."
+        },
+        chapters: [
+          {
+            title: {
+              en: "Excellence Is a Habit, Not a One-Time Act",
+              fr: "L'excellence est une habitude, pas un acte isolé",
+              ar: "التميّز عادة يومية وليس عملاً عابراً"
+            },
+            paragraphs: [
+              {
+                en: "Aristotle noticed that people do not become skilled musicians or trustworthy leaders just by reading theory once. You become courageous by practicing small acts of courage, and you become disciplined by keeping small promises every day.",
+                fr: "Aristote observait qu'on ne devient pas musicien ou leader fiable en lisant seulement la théorie. On devient courageux par de petits actes de courage, et discipliné en tenant ses petites promesses chaque jour.",
+                ar: "لاحظ أرسطو أن الإنسان لا يصبح متقناً لفن ما أو قائداً موثوقاً بمجرد قراءة النظريات مرة واحدة. بل تصبح شجاعاً بممارسة مواقف صغيرة من الشجاعة، وتصبح منضبطاً بالوفاء بوعودك الصغيرة كل يوم."
+              },
+              {
+                en: "Character is shaped by repetition. Each small action votes for the kind of person you are becoming. Focus less on being perfect once, and more on showing up reliably again and again.",
+                fr: "Le caractère se façonne par la répétition. Chaque petite action construit la personne que vous devenez. Cherchez moins la perfection ponctuelle et davantage la constance.",
+                ar: "تُبنى الشخصية بالتكرار. كل فعل صغير تقوم به يصوّت لنوع الشخص الذي ستصبح عليه. ركّز أقل على الكمال لمرة واحدة، وأكثر على الحضور المستمر والمنتظم."
+              }
+            ],
+            takeaway: {
+              en: "Design one tiny daily habit you can keep even on your busiest day.",
+              fr: "Créez une petite habitude quotidienne que vous pouvez tenir même les jours les plus chargés.",
+              ar: "صمّم عادة يومية بسيطة يمكنك الالتزام بها حتى في أكثر أيامك انشغالاً."
+            }
+          },
+          {
+            title: {
+              en: "Find the Golden Mean",
+              fr: "Trouver le juste milieu",
+              ar: "ابحث عن الوسطية المتوازنة"
+            },
+            paragraphs: [
+              {
+                en: "Many mistakes happen at the extremes. Too little confidence becomes fear; too much becomes recklessness. True courage sits wisely in the middle — acting with clear judgment despite feeling afraid.",
+                fr: "Beaucoup d'erreurs viennent des extrêmes. Trop peu de confiance mène à la peur ; trop mène à l'imprudence. Le vrai courage se situe au juste milieu : agir avec discernement malgré la crainte.",
+                ar: "تحدث كثير من الأخطاء عند الأطراف المتطرفة. فقلة الثقة تتحول إلى خوف، والمبالغة فيها تتحول إلى تهور. أما الشجاعة الحقيقية فتقف بحكمة في الوسط: أن تتصرف بحسن تقدير رغم شعورك بالخوف."
+              },
+              {
+                en: "The same balance applies to generosity, ambition, and work. Pushing nonstop leads to burnout, while avoiding effort leads to regret. Sustainable growth comes from rhythmic effort and healthy rest.",
+                fr: "Le même équilibre vaut pour le travail et l'ambition. Travailler sans pause mène à l'épuisement, tandis que fuir l'effort mène aux regrets. La croissance durable unit travail rythmé et repos sain.",
+                ar: "وينطبق التوازن نفسه على العمل والطموح. فالضغط المتواصل دون راحة يؤدي للاحتراق النفسي، بينما تجنب الجهد يؤدي للندم. النمو المستدام يجمع بين الاجتهاد المنتظم والراحة الصحية."
+              }
+            ],
+            takeaway: {
+              en: "Notice where you tend to go to extremes — and adjust one step toward sustainable balance.",
+              fr: "Repérez où vous allez vers les extrêmes et faites un pas vers un équilibre durable.",
+              ar: "لاحظ المجالات التي تميل فيها إلى الإفراط أو التفريط، واقترب خطوة نحو التوازن المستدام."
+            }
+          },
+          {
+            title: {
+              en: "Choose True Friendships",
+              fr: "Choisir des amitiés sincères",
+              ar: "اختر الصداقات الحقيقية"
+            },
+            paragraphs: [
+              {
+                en: "Aristotle described three levels of friendship: friendships based on usefulness, friendships based on fun, and the rarest kind — friendships rooted in mutual respect and shared values.",
+                fr: "Aristote distinguait trois types d'amitié : celles fondées sur l'utilité, celles fondées sur le plaisir, et les plus rares — celles bâties sur le respect mutuel et des valeurs partagées.",
+                ar: "وصف أرسطو ثلاثة أنواع من الصداقة: صداقة المنفعة، وصداقة التسلية، وأندرها وأرقاها — الصداقة القائمة على الاحترام المتبادل والقيم المشتركة."
+              },
+              {
+                en: "The finest friends encourage you to grow, tell you the truth kindly, and celebrate your progress without jealousy. Investing time in honest, supportive relationships enriches every part of life.",
+                fr: "Les meilleurs amis vous encouragent à grandir, vous disent la vérité avec bienveillance et célèbrent vos progrès sans jalousie. Cultiver ces relations enrichit toute votre vie.",
+                ar: "أفضل الأصدقاء هم الذين يشجعونك على النمو، ويقولون لك الحقيقة بلطف، ويفرحون لتقدمك دون حسد. استثمار وقتك في علاقات صادقة وداعمة يُثري كل جوانب حياتك."
+              }
+            ],
+            takeaway: {
+              en: "Reach out today to one friend or mentor who inspires you to become better.",
+              fr: "Prenez aujourd'hui des nouvelles d'un ami ou d'un mentor qui vous pousse vers le haut.",
+              ar: "تواصل اليوم مع صديق أو مرشد يلهمك لأن تكون نسخة أفضل من نفسك."
+            }
+          }
+        ],
+        vocab: [
+          { word: "Repetition", fr: "Répétition", ar: "التكرار", note: { en: "Doing something regularly until it sticks", fr: "Refaire régulièrement jusqu'à maîtriser", ar: "ممارسة الشيء بانتظام حتى يترسخ" } },
+          { word: "Balance", fr: "Équilibre", ar: "توازن", note: { en: "Healthy middle ground between extremes", fr: "Juste milieu entre deux extrêmes", ar: "الوسطية الصحية بين طرفين" } },
+          { word: "Burnout", fr: "Épuisement", ar: "الاحتراق النفسي", note: { en: "Exhaustion from overworking without rest", fr: "Fatigue profonde due au surmenage", ar: "إرهاق شديد ناتج عن الضغط المستمر" } },
+          { word: "Mutual", fr: "Mutuel / Réciproque", ar: "متبادل", note: { en: "Shared equally by both sides", fr: "Partagé par les deux parties", ar: "مشترك بين الطرفين" } }
+        ],
+        quiz: [
+          {
+            q: {
+              en: "How does Aristotle say good character is built?",
+              fr: "Comment construit-on un bon caractère selon Aristote ?",
+              ar: "كيف تُبنى الشخصية القوية بحسب أرسطو؟"
+            },
+            options: [
+              { en: "Through repeated daily habits and actions", fr: "Par des habitudes et actions répétées chaque jour", ar: "من خلال العادات والأفعال المتكررة يومياً" },
+              { en: "By memorizing theories without practicing", fr: "En mémorisant des théories sans pratiquer", ar: "بحفظ النظريات دون تطبيق عملي" },
+              { en: "By being born completely perfect", fr: "En naissant déjà parfait", ar: "بالولادة في حالة كمال تام" }
+            ],
+            answer: 0
+          },
+          {
+            q: {
+              en: "What is Aristotle's 'Golden Mean'?",
+              fr: "Qu'est-ce que le « juste milieu » d'Aristote ?",
+              ar: "ما المقصود بـ «الوسط الذهبي» عند أرسطو؟"
+            },
+            options: [
+              { en: "Always choosing the easiest option", fr: "Toujours choisir la facilité", ar: "اختيار الحل الأسهل دائماً" },
+              { en: "Wise balance between too little and too much", fr: "Un équilibre sage entre le manque et l'excès", ar: "التوازن الحكيم بين النقص والإفراط" },
+              { en: "Working nonstop without sleep", fr: "Travailler sans jamais dormir", ar: "العمل المتواصل دون راحة" }
+            ],
+            answer: 1
+          }
+        ]
+      },
+      {
+        id: "self-reliance",
+        category: "strategy",
+        year: "1841",
+        minutes: 7,
+        palette: ["#831843", "#BE185D", "#FCE7F3"],
+        motif: "sun",
+        title: {
+          en: "Self-Reliance",
+          fr: "La Confiance en soi",
+          ar: "الاعتماد على النفس"
+        },
+        author: {
+          en: "Ralph Waldo Emerson",
+          fr: "Ralph Waldo Emerson",
+          ar: "رالف والدو إيمرسون"
+        },
+        tagline: {
+          en: "A bold essay encouraging independent thinking, originality, and trusting your own voice.",
+          fr: "Un essai inspirant qui encourage l'esprit indépendant, l'originalité et la confiance en sa propre voix.",
+          ar: "مقال ملهم يشجع على التفكير المستقل، والأصالة، والثقة بقدراتك وصوتك الخاص."
+        },
+        chapters: [
+          {
+            title: {
+              en: "Trust Your Own Observations",
+              fr: "Faites confiance à vos propres idées",
+              ar: "ثق بملاحظاتك وأفكارك الخاصة"
+            },
+            paragraphs: [
+              {
+                en: "Many people dismiss their own creative ideas simply because they are theirs — only to admire the exact same thought later when someone famous says it. Emerson urges readers to listen closely to their own insight and curiosity.",
+                fr: "Beaucoup rejettent leurs propres bonnes idées simplement parce qu'elles viennent d'eux — puis admirent exactement la même pensée lorsqu'une personne célèbre l'exprime. Emerson invite à écouter son propre jugement.",
+                ar: "يتجاهل كثير من الناس أفكارهم الإبداعية لمجرد أنها أفكارهم هم، ثم يعجبون بالفكرة نفسها لاحقاً عندما يطرحها شخص مشهور. يدعو إيمرسون القارئ إلى الإنصات لبصيرته وفضوله الخاص."
+              },
+              {
+                en: "Learning from great mentors is valuable, but imitation has a ceiling. You unlock your best work when you combine solid learning with your own perspective and lived experience.",
+                fr: "Apprendre des grands maîtres est précieux, mais l'imitation a ses limites. Vous donnez le meilleur de vous-même en combinant apprentissage solide et regard personnel.",
+                ar: "التعلم من الخبراء أمر عظيم، لكن التقليد الأعمى له سقف محدود. تُخرج أفضل ما لديك عندما تمزج بين التعلم الجاد وبين رؤيتك وتجربتك الشخصية."
+              }
+            ],
+            takeaway: {
+              en: "Keep a small notebook or phone note for your own ideas instead of brushing them aside.",
+              fr: "Gardez un carnet ou une note sur votre téléphone pour capturer vos propres idées.",
+              ar: "احتفظ بدفتر صغير أو ملاحظة في هاتفك لتدوين أفكارك الخاصة بدلاً من تجاهلها."
+            }
+          },
+          {
+            title: {
+              en: "Stand Firm Against Empty Conformity",
+              fr: "Résister au conformisme aveugle",
+              ar: "لا تنسَق خلف التقليد الأعمى"
+            },
+            paragraphs: [
+              {
+                en: "Society often rewards fitting in and following familiar routines, even when those routines no longer make sense. Choosing a thoughtful path of your own takes courage because some people will misunderstand you at first.",
+                fr: "La société récompense souvent le fait de suivre la foule, même quand une habitude n'a plus de sens. Choisir une voie réfléchie demande du courage, car certains ne vous comprendront pas au début.",
+                ar: "غالباً ما يشجع المجتمع على التشابه واتباع الروتين المألوف حتى لو لم يعد مفيداً. اختيار طريق مدروس خاص بك يتطلب شجاعة، لأن البعض قد لا يفهم قرارك في البداية."
+              },
+              {
+                en: "Being independent does not mean being rude or stubborn. It means making choices based on principles and honest reflection rather than fear of criticism.",
+                fr: "Être indépendant ne veut pas dire être têtu ou impoli. Cela signifie décider selon ses principes et sa réflexion plutôt que par peur des critiques.",
+                ar: "الاستقلالية لا تعني العناد أو القسوة مع الآخرين، بل تعني أن تبني قراراتك على المبادئ والتفكير الصادق بدلاً من الخوف من انتقادات الناس."
+              }
+            ],
+            takeaway: {
+              en: "Before making a big decision, ask: 'Am I choosing this for my real goals, or just to please others?'",
+              fr: "Avant une grande décision, demandez-vous : « Est-ce pour mes vrais objectifs ou juste pour plaire aux autres ? »",
+              ar: "قبل اتخاذ قرار مهم، اسأل نفسك: «هل أختار هذا لأجل أهدافي الحقيقية أم فقط لإرضاء الآخرين؟»"
+            }
+          },
+          {
+            title: {
+              en: "Allow Yourself to Grow and Evolve",
+              fr: "Autorisez-vous à grandir et évoluer",
+              ar: "اسمح لنفسك بالنمو والتطور"
+            },
+            paragraphs: [
+              {
+                en: "People sometimes stay trapped in old habits or outdated opinions just to look consistent. Emerson argues that genuine growth requires updating your beliefs whenever you discover better evidence.",
+                fr: "Certains restent prisonniers de vieilles habitudes juste pour paraître constants. Emerson rappelle que la vraie progression demande de mettre à jour ses idées dès qu'on découvre mieux.",
+                ar: "يبقى بعض الناس أسرى لعادات أو آراء قديمة فقط لكي لا يقال إنهم غيروا رأيهم. يوضح إيمرسون أن النمو الحقيقي يتطلب مراجعة أفكارك وتحديثها كلما اكتشفت حقيقة أفضل."
+              },
+              {
+                en: "Real self-reliance is built through action: solving your own problems, learning new tools, and taking responsibility for your next chapter.",
+                fr: "La vraie autonomie se construit par l'action : résoudre ses problèmes, apprendre de nouveaux outils et assumer la responsabilité de la suite.",
+                ar: "الاعتماد الحقيقي على النفس يُبنى بالفعل: أن تبادر لحل مشكلاتك، وتتعلم أدوات جديدة، وتتحمل مسؤولية الفصل القادم من حياتك."
+              }
+            ],
+            takeaway: {
+              en: "Be proud of changing your mind when you learn something better — that is proof of growth.",
+              fr: "Soyez fier de changer d'avis quand vous apprenez mieux : c'est la preuve que vous progressez.",
+              ar: "افتخر بتعديل رأيك عندما تتعلم ما هو أصح — فهذا دليل على نضجك وتطورك."
+            }
+          }
+        ],
+        vocab: [
+          { word: "Originality", fr: "Originalité", ar: "الأصالة / الابتكار", note: { en: "Thinking freshly instead of copying", fr: "Penser par soi-même sans copier", ar: "التفكير بإبداع بدلاً من النسخ" } },
+          { word: "Conformity", fr: "Conformisme", ar: "المسايرة / التقليد", note: { en: "Following the crowd without questioning", fr: "Suivre le groupe sans réfléchir", ar: "اتباع الجماعة دون تفكير نقدي" } },
+          { word: "Perspective", fr: "Perspective / Point de vue", ar: "منظور / رؤية", note: { en: "Your personal way of seeing things", fr: "Votre façon personnelle de voir", ar: "طريقتك الخاصة في النظر للأمور" } },
+          { word: "Responsibility", fr: "Responsabilité", ar: "المسؤولية", note: { en: "Owning your choices and results", fr: "Assumer ses choix et ses résultats", ar: "تحمّل تبعات اختياراتك ونتائجك" } }
+        ],
+        quiz: [
+          {
+            q: {
+              en: "What does Emerson mean by true self-reliance?",
+              fr: "Que signifie la vraie confiance en soi selon Emerson ?",
+              ar: "ماذا يقصد إيمرسون بالاعتماد الحقيقي على النفس؟"
+            },
+            options: [
+              { en: "Never listening to or learning from anyone", fr: "Ne jamais rien apprendre des autres", ar: "عدم الاستماع أو التعلم من أي شخص أبداً" },
+              { en: "Thinking independently and taking responsibility for your growth", fr: "Penser par soi-même et assumer sa propre progression", ar: "التفكير المستقل وتحمل مسؤولية تطورك" },
+              { en: "Always agreeing with the crowd", fr: "Toujours être d'accord avec la foule", ar: "موافقة الجميع في كل شيء" }
+            ],
+            answer: 1
+          },
+          {
+            q: {
+              en: "Why should you allow yourself to update old opinions?",
+              fr: "Pourquoi faut-il accepter de mettre à jour ses anciennes opinions ?",
+              ar: "لماذا ينبغي أن تسمح لنفسك بتحديث آرائك القديمة؟"
+            },
+            options: [
+              { en: "Because learning better facts is a sign of real growth", fr: "Parce qu'apprendre mieux est un signe de vrai progrès", ar: "لأن تعلم الحقائق الأفضل دليل على النمو الحقيقي" },
+              { en: "So you never have any principles", fr: "Pour ne jamais avoir de principes", ar: "لكي لا تكون لديك أي مبادئ" },
+              { en: "To impress strangers quickly", fr: "Pour impressionner des inconnus", ar: "لإبهار الغرباء بسرعة" }
+            ],
+            answer: 0
+          }
+        ]
+      },
+      {
+        id: "discourse-on-method",
+        category: "finance",
+        year: "1637",
+        minutes: 8,
+        palette: ["#0F4C5C", "#0E7490", "#CFFAFE"],
+        motif: "grid",
+        title: {
+          en: "Discourse on the Method",
+          fr: "Discours de la méthode",
+          ar: "مقال في المنهج"
+        },
+        author: {
+          en: "René Descartes",
+          fr: "René Descartes",
+          ar: "رينيه ديكارت"
+        },
+        tagline: {
+          en: "Four timeless problem-solving rules for clear thinking, breaking big challenges down, and making better decisions.",
+          fr: "Quatre règles intemporelles pour penser clairement, diviser les grands problèmes et mieux décider.",
+          ar: "أربع قواعد خالدة للتفكير الواضح، وتقسيم المشكلات الكبيرة، واتخاذ قرارات ذكية."
+        },
+        chapters: [
+          {
+            title: {
+              en: "Question Assumptions Before Accepting Them",
+              fr: "Vérifier les faits avant de les accepter",
+              ar: "تحقق من الافتراضات قبل تصديقها"
+            },
+            paragraphs: [
+              {
+                en: "René Descartes noticed that much confusion comes from accepting rumors or hasty guesses as facts. His first rule of clear thinking is simple: slow down, check the evidence, and separate what you truly know from what you merely assume.",
+                fr: "René Descartes constatait que beaucoup d'erreurs viennent de suppositions acceptées trop vite. Sa première règle est simple : ralentissez, vérifiez les preuves et séparez ce que vous savez vraiment de ce que vous supposez.",
+                ar: "لاحظ رينيه ديكارت أن كثيراً من الارتباك ينشأ عن قبول الشائعات أو التخمينات السريعة كحقائق. قاعدته الأولى للتفكير السليم بسيطة: تمهّل، تحقّق من الأدلة، وافصل بين ما تعرفه بيقين وما تفترضه فقط."
+              },
+              {
+                en: "Whether you are evaluating a business idea, learning a new subject, or reading news online, asking 'How do I know this is true?' immediately upgrades the quality of your decisions.",
+                fr: "Que vous évaluiez un projet, un cours ou une actualité en ligne, demander « Comment savoir si c'est vrai ? » améliore immédiatement la qualité de vos choix.",
+                ar: "سواء كنت تقيّم فكرة مشروع، أو تتعلم مجالاً جديداً، أو تقرأ خبراً على الإنترنت، فإن سؤال «كيف أتأكد أن هذا صحيح؟» يرفع فوراً من جودة قراراتك."
+              }
+            ],
+            takeaway: {
+              en: "Verify key facts from a reliable source before committing your time or money.",
+              fr: "Vérifiez toujours les faits clés auprès d'une source fiable avant d'engager votre temps ou votre argent.",
+              ar: "تحقق دائماً من الحقائق الأساسية من مصدر موثوق قبل أن تستثمر وقتك أو مالك."
+            }
+          },
+          {
+            title: {
+              en: "Divide Big Problems Into Small Pieces",
+              fr: "Diviser chaque grand problème en petites étapes",
+              ar: "قسّم المشاكل الكبيرة إلى أجزاء صغيرة"
+            },
+            paragraphs: [
+              {
+                en: "Large goals often feel overwhelming because we stare at the whole mountain at once. Descartes's second rule solves this paralysis: break every complex difficulty into the smallest clear pieces you can handle one by one.",
+                fr: "Les grands objectifs paralysent souvent parce qu'on regarde toute la montagne d'un coup. La deuxième règle de Descartes résout cela : divisez chaque difficulté complexe en petites étapes faciles à traiter une par une.",
+                ar: "غالباً ما تبدو الأهداف الكبيرة مرعبة لأننا ننظر إلى الجبل كله دفعة واحدة. القاعدة الثانية لديكارت تحل هذه المشكلة: قسّم كل صعوبة معقدة إلى أصغر أجزاء واضحة يمكنك التعامل معها واحداً تلو الآخر."
+              },
+              {
+                en: "Instead of saying 'I must learn fluent English' or 'I must build a whole business,' break it into concrete steps: read one short chapter today, review four new words, and speak five sentences aloud.",
+                fr: "Au lieu de dire « je dois devenir bilingue », découpez l'objectif : lire un court chapitre aujourd'hui, réviser quatre mots nouveaux et prononcer cinq phrases à voix haute.",
+                ar: "بدلاً من أن تقول «يجب أن أتقن الإنجليزية كاملة»، قسّم الهدف إلى خطوات عملية: اقرأ فصلاً قصيراً اليوم، راجع أربع كلمات جديدة، وانطق خمس جمل بصوت مسموع."
+              }
+            ],
+            takeaway: {
+              en: "Take one overwhelming goal and write down the very first 15-minute step you can finish today.",
+              fr: "Prenez un objectif intimidant et écrivez la toute première étape de 15 minutes faisable aujourd'hui.",
+              ar: "اختر هدفاً يبدو كبيراً واكتب أول خطوة صغيرة تستغرق 15 دقيقة فقط يمكنك إنجازها اليوم."
+            }
+          },
+          {
+            title: {
+              en: "Build From Simple to Complex and Review",
+              fr: "Avancer du simple au complexe et tout vérifier",
+              ar: "تدرّج من البسيط إلى المعقد ثم راجع عملك"
+            },
+            paragraphs: [
+              {
+                en: "Once your problem is broken down, start with the easiest foundations first and climb step by step toward harder concepts. Mastering fundamentals makes advanced skills dramatically easier to learn.",
+                fr: "Une fois le problème découpé, commencez par les bases les plus simples et montez étape par étape vers le plus complexe. Bien maîtriser les fondamentaux rend tout le reste beaucoup plus facile.",
+                ar: "بعد تقسيم المشكلة، ابدأ بالأساسيات الأسهل أولاً ثم اصعد خطوة بخطوة نحو المفاهيم الأصعب. إتقان الأساسيات يجعل تعلم المهارات المتقدمة أسهل بكثير."
+              },
+              {
+                en: "Finally, Descartes recommends making complete reviews so nothing important is missed. A five-minute check at the end of your work catches small errors before they grow.",
+                fr: "Enfin, Descartes recommande de faire des révisions complètes pour ne rien oublier. Cinq minutes de vérification à la fin d'un travail repèrent vite les petites erreurs.",
+                ar: "وأخيراً، يوصي ديكارت بمراجعة شاملة في النهاية حتى لا يفوتك أي تفصيل مهم. خمس دقائق من المراجعة في ختام عملك تكشف الأخطاء الصغيرة قبل أن تكبر."
+              }
+            ],
+            takeaway: {
+              en: "Master the basics patiently, and always keep a quick checklist to review your finished work.",
+              fr: "Maîtrisez les bases avec patience et gardez une courte liste de vérification à la fin de chaque tâche.",
+              ar: "أتقن الأساسيات بصبر، واحتفظ دائماً بقائمة مراجعة سريعة لتدقيق عملك بعد إنهائه."
+            }
+          }
+        ],
+        vocab: [
+          { word: "Evidence", fr: "Preuve", ar: "دليل / برهان", note: { en: "Facts that show something is true", fr: "Faits qui démontrent la vérité", ar: "حقائق تثبت صحة أمر ما" } },
+          { word: "Assumption", fr: "Supposition", ar: "افتراض", note: { en: "Something believed without checking", fr: "Idée acceptée sans vérification", ar: "فكرة تُقبل دون التأكد منها" } },
+          { word: "Fundamentals", fr: "Fondamentaux", ar: "الأساسيات", note: { en: "The core basics of any skill", fr: "Les bases essentielles d'une compétence", ar: "القواعد الأساسية لأي مهارة" } },
+          { word: "Concrete", fr: "Concret", ar: "عملي / ملموس", note: { en: "Specific, clear, and actionable", fr: "Précis, clair et applicable", ar: "محدد وواضح وقابل للتطبيق" } }
+        ],
+        quiz: [
+          {
+            q: {
+              en: "How does Descartes recommend solving a complex, overwhelming problem?",
+              fr: "Comment Descartes recommande-t-il de résoudre un problème complexe ?",
+              ar: "كيف ينصح ديكارت بحل المشكلات المعقدة والكبيرة؟"
+            },
+            options: [
+              { en: "Divide it into small clear pieces and start with the simplest", fr: "Le diviser en petites étapes claires en commençant par le plus simple", ar: "تقسيمها إلى أجزاء صغيرة واضحة والبدء بالأبسط" },
+              { en: "Guess quickly and skip reviewing", fr: "Deviner vite sans jamais vérifier", ar: "التخمين السريع وعدم المراجعة" },
+              { en: "Try to solve every hard piece simultaneously", fr: "Tout résoudre en même temps", ar: "محاولة حل كل الأجزاء الصعبة معاً في لحظة واحدة" }
+            ],
+            answer: 0
+          },
+          {
+            q: {
+              en: "Why is a quick final review so valuable?",
+              fr: "Pourquoi une révision finale rapide est-elle si précieuse ?",
+              ar: "لماذا تعتبر المراجعة السريعة في النهاية مهمة جداً؟"
+            },
+            options: [
+              { en: "It makes simple work take twice as long", fr: "Elle double le temps de travail inutilement", ar: "لأنها تطيل وقت العمل بلا داعٍ" },
+              { en: "It ensures no key detail was missed or overlooked", fr: "Elle garantit qu'aucun détail essentiel n'a été oublié", ar: "لأنها تضمن عدم نسيان أي تفصيل مهم أو خطأ صغير" },
+              { en: "It replaces planning completely", fr: "Elle remplace totalement la planification", ar: "لأنها تغني عن التخطيط تماماً" }
+            ],
+            answer: 1
+          }
+        ]
+      }
+    ];
+
+    const INSTALL_COPY = {
+      en: {
+        banner: "Add ReadWise to your phone Home Screen to open it like a real app.",
+        btn: "Add Icon",
+        title: "Add ReadWise to Home Screen",
+        steps: [
+          "On Android (Chrome): tap the ⋮ menu at the top right, then tap 'Add to Home screen' → 'Install'.",
+          "On iPhone (Safari): tap the Share icon (⬆) at the bottom, then tap 'Add to Home Screen'.",
+          "ReadWise will appear as an app icon on your phone and work offline!"
+        ],
+        ok: "Got it"
+      },
+      fr: {
+        banner: "Ajoutez ReadWise à l'écran d'accueil de votre téléphone pour l'ouvrir comme une application.",
+        btn: "Ajouter l'icône",
+        title: "Ajouter ReadWise à l'écran d'accueil",
+        steps: [
+          "Sur Android (Chrome) : appuyez sur le menu ⋮ en haut à droite, puis « Ajouter à l'écran d'accueil » → « Installer ».",
+          "Sur iPhone (Safari) : appuyez sur le bouton Partager (⬆) en bas, puis « Sur l'écran d'accueil ».",
+          "ReadWise apparaîtra comme une icône d'application sur votre téléphone !"
+        ],
+        ok: "Compris"
+      },
+      ar: {
+        banner: "أضف ReadWise إلى الشاشة الرئيسية لهاتفك ليظهر كأيقونة تطبيق حقيقي ويعمل حتى بدون إنترنت.",
+        btn: "تثبيت الأيقونة",
+        title: "إضافة ReadWise إلى الشاشة الرئيسية",
+        steps: [
+          "على أندرويد (Chrome): اضغط على النقاط الثلاث (⋮) أعلى الشاشة ← «إضافة إلى الشاشة الرئيسية» ← «تثبيت».",
+          "على آيفون (Safari): اضغط على زر المشاركة (⬆) أسفل الشاشة ← «إضافة إلى الشاشة الرئيسية».",
+          "سيظهر ReadWise كأيقونة برنامج حقيقي على شاشة هاتفك!"
+        ],
+        ok: "فهمت"
+      }
+    };
+
+    const STORAGE_KEY = "readwise_trilingual_pwa_v1";
+    const THEMES = ["light", "sepia", "dark"];
+    const THEME_ICONS = { light: "☀️", sepia: "📜", dark: "🌙" };
+    const THEME_COLORS = { light: "#1F4E5F", sepia: "#7C4A1D", dark: "#12161A" };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {};
+    }
+
+    const state = Object.assign({
+      lang: "en",
+      subLang: "ar",
+      theme: "light",
+      category: "all",
+      search: "",
+      fontScale: 1,
+      bookmarks: [],
+      completed: {},
+      lastChapter: {},
+      quizAnswers: {},
+      installDismissed: false
+    }, loadState());
+
+    let currentBookId = null;
+    let currentChapterIdx = 0;
+    let currentReaderTab = "read";
+    let showSettings = false;
+    let peekParagraphs = new Set();
+    let isSpeaking = false;
+    let deferredInstallPrompt = null;
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function t(key) { return UI[state.lang][key]; }
+    function getBook(id) { return BOOKS.find(b => b.id === id); }
+    function getEffectiveSubLang() {
+      if (state.subLang === "off" || state.subLang === state.lang) return null;
+      return state.subLang;
+    }
+    function getBookCompletedCount(bookId) { return (state.completed[bookId] || []).length; }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("theme-btn").textContent = THEME_ICONS[state.theme] || "☀️";
+      const meta = document.getElementById("theme-color-meta");
+      if (meta) meta.setAttribute("content", THEME_COLORS[state.theme] || "#1F4E5F");
+    }
+
+    function isStandaloneMode() {
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+
+    function updateInstallBanner() {
+      const banner = document.getElementById("install-banner");
+      if (isStandaloneMode() || state.installDismissed) {
+        banner.classList.add("hidden");
+        return;
+      }
+      banner.classList.remove("hidden");
+      const copy = INSTALL_COPY[state.lang];
+      document.getElementById("install-banner-text").textContent = copy.banner;
+      document.getElementById("install-action-btn").textContent = copy.btn;
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      isSpeaking = false;
+      updateAudioButton();
+    }
+
+    function speakText(text, langCode) {
+      if (!("speechSynthesis" in window)) {
+        alert(t("audioUnsupported"));
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = langCode === "fr" ? "fr-FR" : langCode === "ar" ? "ar-SA" : "en-US";
+      utter.rate = 0.94;
+      utter.onend = () => { isSpeaking = false; updateAudioButton(); };
+      utter.onerror = () => { isSpeaking = false; updateAudioButton(); };
+      isSpeaking = true;
+      updateAudioButton();
+      window.speechSynthesis.speak(utter);
+    }
+
+    function updateAudioButton() {
+      const label = document.getElementById("audio-label");
+      const btn = document.getElementById("audio-btn");
+      if (!label || !btn) return;
+      label.textContent = isSpeaking ? t("stopListen") : t("listen");
+      btn.classList.toggle("primary", isSpeaking);
+    }
+
+    function renderCoverSVG(book, compact) {
+      const [c1, c2, c3] = book.palette;
+      const motifs = {
+        pillar: `<rect x="34" y="28" width="32" height="5" rx="2" fill="${c3}" opacity="0.9"/><rect x="39" y="36" width="6" height="44" rx="2" fill="${c3}" opacity="0.75"/><rect x="47" y="36" width="6" height="44" rx="2" fill="${c3}" opacity="0.9"/><rect x="55" y="36" width="6" height="44" rx="2" fill="${c3}" opacity="0.75"/><rect x="32" y="82" width="36" height="6" rx="2" fill="${c3}" opacity="0.95"/>`,
+        compass: `<circle cx="50" cy="56" r="24" stroke="${c3}" stroke-width="2.5" fill="none" opacity="0.85"/><polygon points="50,36 56,56 50,76 44,56" fill="${c3}" opacity="0.9"/><circle cx="50" cy="56" r="4" fill="${c1}"/>`,
+        seed: `<path d="M50 82 V48" stroke="${c3}" stroke-width="3" stroke-linecap="round"/><path d="M50 56 C35 54 32 40 46 34 C50 40 50 48 50 56 Z" fill="${c3}" opacity="0.9"/><path d="M50 62 C65 60 68 46 54 40 C50 46 50 54 50 62 Z" fill="${c3}" opacity="0.7"/>`,
+        coins: `<circle cx="44" cy="60" r="16" stroke="${c3}" stroke-width="2.5" fill="none" opacity="0.8"/><circle cx="57" cy="52" r="16" fill="${c3}" opacity="0.22" stroke="${c3}" stroke-width="2.5"/><path d="M57 44 V60 M52 48 H62 M52 56 H62" stroke="${c3}" stroke-width="2.2" stroke-linecap="round"/>`,
+        balance: `<path d="M50 32 V82 M32 44 H68 M36 82 H64" stroke="${c3}" stroke-width="2.8" stroke-linecap="round"/><path d="M32 44 L25 60 H39 Z" fill="${c3}" opacity="0.85"/><path d="M68 44 L61 60 H75 Z" fill="${c3}" opacity="0.85"/>`,
+        sun: `<circle cx="50" cy="56" r="14" fill="${c3}" opacity="0.92"/><g stroke="${c3}" stroke-width="2.6" stroke-linecap="round" opacity="0.8"><line x1="50" y1="30" x2="50" y2="37"/><line x1="50" y1="75" x2="50" y2="82"/><line x1="24" y1="56" x2="31" y2="56"/><line x1="69" y1="56" x2="76" y2="56"/><line x1="32" y1="38" x2="37" y2="43"/><line x1="63" y1="69" x2="68" y2="74"/><line x1="68" y1="38" x2="63" y2="43"/><line x1="37" y1="69" x2="32" y2="74"/></g>`,
+        grid: `<rect x="30" y="36" width="17" height="17" rx="3" fill="${c3}" opacity="0.9"/><rect x="53" y="36" width="17" height="17" rx="3" fill="${c3}" opacity="0.55"/><rect x="30" y="59" width="17" height="17" rx="3" fill="${c3}" opacity="0.55"/><rect x="53" y="59" width="17" height="17" rx="3" fill="${c3}" opacity="0.9"/>`
+      };
+      return `
+        <svg viewBox="0 0 100 130" style="width:100%;height:100%;display:block;" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="grad-${book.id}-${compact ? 's' : 'l'}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="100%" stop-color="${c2}" />
+            </linearGradient>
+          </defs>
+          <rect width="100" height="130" fill="url(#grad-${book.id}-${compact ? 's' : 'l'})" />
+          <rect x="0" y="0" width="8" height="130" fill="#000" opacity="0.16" />
+          <rect x="12" y="10" width="78" height="110" rx="6" fill="none" stroke="${c3}" stroke-opacity="0.28" stroke-width="1.2" />
+          ${motifs[book.motif] || motifs.pillar}
+          <text x="54" y="108" text-anchor="middle" fill="${c3}" font-size="12" font-weight="600" opacity="0.85">${book.year}</text>
+        </svg>
+      `;
+    }
+
+    function applyDirectionAndLanguageUI() {
+      const html = document.documentElement;
+      html.lang = state.lang;
+      html.dir = state.lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("app-title").textContent = t("appTitle");
+      document.getElementById("app-subtitle").textContent = t("appSubtitle");
+      document.getElementById("back-label").textContent = t("backLibrary");
+      document.getElementById("back-arrow").textContent = state.lang === "ar" ? "→" : "←";
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === state.lang);
+      });
+      updateInstallBanner();
+    }
+
+    function renderLibrary() {
+      document.getElementById("library-view").classList.remove("hidden");
+      document.getElementById("reader-view").classList.add("hidden");
+      document.getElementById("back-btn").classList.add("hidden");
+      document.getElementById("brand-block").classList.remove("hidden");
+
+      document.getElementById("hero-heading").textContent = t("heroHeading");
+      document.getElementById("hero-desc").textContent = t("heroDesc");
+      document.getElementById("stat-chapters-label").textContent = t("statChapters");
+      document.getElementById("stat-saved-label").textContent = t("statSaved");
+      document.getElementById("search-input").placeholder = t("searchPlaceholder");
+      document.getElementById("search-input").value = state.search;
+      document.getElementById("empty-text").textContent = t("emptyText");
+
+      const totalChapters = BOOKS.reduce((acc, b) => acc + b.chapters.length, 0);
+      const doneChapters = BOOKS.reduce((acc, b) => acc + getBookCompletedCount(b.id), 0);
+      document.getElementById("stat-chapters").textContent = `${doneChapters}/${totalChapters}`;
+      document.getElementById("stat-saved").textContent = String(state.bookmarks.length);
+
+      const catContainer = document.getElementById("category-tabs");
+      const cats = ["all", "mindset", "strategy", "finance", "saved"];
+      catContainer.innerHTML = cats.map(cat => `
+        <button type="button" data-cat="${cat}" class="chip cat-btn ${state.category === cat ? "active" : ""}">
+          ${UI[state.lang].categories[cat]}
+        </button>
+      `).join("");
+      catContainer.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          saveState();
+          renderLibrary();
+        });
+      });
+
+      const q = state.search.trim().toLowerCase();
+      const filtered = BOOKS.filter(book => {
+        if (state.category === "saved" && !state.bookmarks.includes(book.id)) return false;
+        if (state.category !== "all" && state.category !== "saved" && book.category !== state.category) return false;
+        if (!q) return true;
+        const hay = [
+          book.title.en, book.title.fr, book.title.ar,
+          book.author.en, book.author.fr, book.author.ar,
+          book.tagline.en, book.tagline.fr, book.tagline.ar
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      const grid = document.getElementById("books-grid");
+      const empty = document.getElementById("empty-state");
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = filtered.map(book => {
+        const done = getBookCompletedCount(book.id);
+        const total = book.chapters.length;
+        const pct = Math.round((done / total) * 100);
+        const isSaved = state.bookmarks.includes(book.id);
+        const catLabel = UI[state.lang].categories[book.category];
+        const secondaryTitle = state.lang !== "en" ? book.title.en : book.title.ar;
+        return `
+          <article data-book-id="${book.id}" class="card book-card">
+            <div class="cover-sm">${renderCoverSVG(book, true)}</div>
+            <div class="book-body">
+              <div>
+                <div class="book-cat-row">
+                  <span>${catLabel}</span>
+                  ${isSaved ? `<span style="color:var(--primary);font-weight:700;">★</span>` : ""}
+                </div>
+                <h3 class="book-title">${book.title[state.lang]}</h3>
+                <p class="book-author">${book.author[state.lang]} · ${secondaryTitle}</p>
+                <p class="book-tagline">${book.tagline[state.lang]}</p>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <div class="book-meta-row">
+                  <span style="color:var(--muted);">${book.minutes} ${t("readMinutes")} · ${total} ${t("chaptersCount")}</span>
+                  <span style="color:var(--primary);font-weight:700;">${done > 0 ? pct + "%" : t("openBook")}</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${pct}%"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".book-card").forEach(card => {
+        card.addEventListener("click", () => openBook(card.dataset.bookId));
+      });
+    }
+
+    function openBook(bookId) {
+      stopSpeech();
+      currentBookId = bookId;
+      currentChapterIdx = state.lastChapter[bookId] || 0;
+      currentReaderTab = "read";
+      peekParagraphs.clear();
+      renderReader();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReader() {
+      const book = getBook(currentBookId);
+      if (!book) return;
+
+      document.getElementById("library-view").classList.add("hidden");
+      document.getElementById("reader-view").classList.remove("hidden");
+      document.getElementById("back-btn").classList.remove("hidden");
+      document.getElementById("brand-block").classList.add("hidden");
+
+      document.getElementById("reader-cover").innerHTML = renderCoverSVG(book, false);
+      document.getElementById("reader-category").textContent = UI[state.lang].categories[book.category];
+      document.getElementById("reader-title").textContent = book.title[state.lang];
+      document.getElementById("reader-author").textContent = `${book.author[state.lang]} (${book.year})`;
+      document.getElementById("reader-meta").textContent = `${book.minutes} ${t("readMinutes")} · ${book.chapters.length} ${t("chaptersCount")}`;
+
+      const isSaved = state.bookmarks.includes(book.id);
+      document.getElementById("bookmark-icon").setAttribute("fill", isSaved ? "currentColor" : "none");
+      document.getElementById("bookmark-btn").style.color = isSaved ? "var(--primary)" : "var(--fg)";
+
+      const doneCount = getBookCompletedCount(book.id);
+      const pct = Math.round((doneCount / book.chapters.length) * 100);
+      document.getElementById("reader-progress-label").textContent = t("readingProgress");
+      document.getElementById("reader-progress-pct").textContent = `${pct}%`;
+      document.getElementById("reader-progress-bar").style.width = `${pct}%`;
+
+      const tabLabels = { read: t("tabRead"), vocab: t("tabVocab"), quiz: t("tabQuiz") };
+      document.querySelectorAll(".reader-tab").forEach(btn => {
+        const key = btn.dataset.tab;
+        btn.textContent = tabLabels[key];
+        btn.classList.toggle("active", key === currentReaderTab);
+      });
+
+      document.getElementById("reader-settings").classList.toggle("hidden", !showSettings);
+      document.getElementById("bilingual-label").textContent = t("bilingualLabel");
+      document.getElementById("font-size-label").textContent = t("fontSizeLabel");
+      document.getElementById("bilingual-tip").textContent = t("bilingualTip");
+
+      document.querySelectorAll(".sublang-btn").forEach(btn => {
+        const val = btn.dataset.sublang;
+        if (val === "off") btn.textContent = t("off");
+        btn.disabled = val === state.lang;
+        btn.classList.toggle("active", state.subLang === val && !btn.disabled);
+      });
+
+      updateAudioButton();
+
+      document.getElementById("tab-read").classList.toggle("hidden", currentReaderTab !== "read");
+      document.getElementById("tab-vocab").classList.toggle("hidden", currentReaderTab !== "vocab");
+      document.getElementById("tab-quiz").classList.toggle("hidden", currentReaderTab !== "quiz");
+
+      if (currentReaderTab === "read") renderChapterContent(book);
+      if (currentReaderTab === "vocab") renderVocab(book);
+      if (currentReaderTab === "quiz") renderQuiz(book);
+    }
+
+    function renderChapterContent(book) {
+      const ch = book.chapters[currentChapterIdx];
+      const completedArr = state.completed[book.id] || [];
+      const isDone = completedArr.includes(currentChapterIdx);
+      const subLang = getEffectiveSubLang();
+
+      const pills = document.getElementById("chapter-pills");
+      pills.innerHTML = book.chapters.map((c, idx) => `
+        <button type="button" data-ch="${idx}" class="chip ch-pill ${idx === currentChapterIdx ? "active" : ""}">
+          ${t("chapterLabel")} ${idx + 1}${completedArr.includes(idx) ? " ✓" : ""}
+        </button>
+      `).join("");
+      pills.querySelectorAll(".ch-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          stopSpeech();
+          currentChapterIdx = Number(btn.dataset.ch);
+          state.lastChapter[book.id] = currentChapterIdx;
+          peekParagraphs.clear();
+          saveState();
+          renderChapterContent(book);
+        });
+      });
+
+      document.getElementById("chapter-eyebrow").textContent = `${t("chapterLabel")} ${currentChapterIdx + 1} / ${book.chapters.length}`;
+      document.getElementById("chapter-title").textContent = ch.title[state.lang];
+
+      const quickBtn = document.getElementById("quick-bilingual-btn");
+      if (subLang) {
+        const tag = subLang === "ar" ? "عربي" : subLang.toUpperCase();
+        quickBtn.textContent = `${t("quickTranslateOn")} (${tag})`;
+        quickBtn.style.color = "var(--primary)";
+      } else {
+        quickBtn.textContent = t("quickTranslateOff");
+        quickBtn.style.color = "var(--fg)";
+      }
+
+      const fontPx = Math.round(16 * state.fontScale);
+      const subPx = Math.max(13, Math.round(14 * state.fontScale));
+      const fallbackPeekLang = state.lang === "en" ? "ar" : "en";
+
+      const pContainer = document.getElementById("chapter-paragraphs");
+      pContainer.innerHTML = ch.paragraphs.map((p, idx) => {
+        const showSub = subLang || (peekParagraphs.has(idx) ? fallbackPeekLang : null);
+        const subDir = showSub === "ar" ? "rtl" : "ltr";
+        return `
+          <div data-pidx="${idx}" class="para-block">
+            <p class="para-main" style="font-size:${fontPx}px">${p[state.lang]}</p>
+            ${showSub ? `
+              <p dir="${subDir}" class="para-sub" style="font-size:${subPx}px">
+                <span class="sub-tag">${showSub === "ar" ? "AR" : showSub.toUpperCase()}</span>${p[showSub]}
+              </p>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      pContainer.querySelectorAll(".para-block").forEach(el => {
+        el.addEventListener("click", () => {
+          if (getEffectiveSubLang()) return;
+          const idx = Number(el.dataset.pidx);
+          if (peekParagraphs.has(idx)) peekParagraphs.delete(idx);
+          else peekParagraphs.add(idx);
+          renderChapterContent(book);
+        });
+      });
+
+      document.getElementById("takeaway-label").textContent = t("takeawayLabel");
+      document.getElementById("chapter-takeaway").textContent = ch.takeaway[state.lang];
+      const subTakeaway = document.getElementById("chapter-takeaway-sub");
+      if (subLang) {
+        subTakeaway.classList.remove("hidden");
+        subTakeaway.dir = subLang === "ar" ? "rtl" : "ltr";
+        subTakeaway.textContent = ch.takeaway[subLang];
+      } else {
+        subTakeaway.classList.add("hidden");
+      }
+
+      const prevBtn = document.getElementById("prev-chapter-btn");
+      const nextBtn = document.getElementById("next-chapter-btn");
+      const doneBtn = document.getElementById("mark-done-btn");
+      prevBtn.textContent = t("prevChapter");
+      nextBtn.textContent = t("nextChapter");
+      prevBtn.disabled = currentChapterIdx === 0;
+      nextBtn.disabled = currentChapterIdx === book.chapters.length - 1;
+      doneBtn.textContent = isDone ? t("chapterCompleted") : t("markDone");
+    }
+
+    function renderVocab(book) {
+      document.getElementById("vocab-heading").textContent = t("vocabHeading");
+      document.getElementById("vocab-desc").textContent = t("vocabDesc");
+      const list = document.getElementById("vocab-list");
+      list.innerHTML = book.vocab.map((item, idx) => `
+        <button type="button" data-vidx="${idx}" class="card vocab-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;">
+            <span dir="ltr" class="vocab-word">${item.word}</span>
+            <span class="sub-tag">EN 🔊</span>
+          </div>
+          <div class="vocab-langs">
+            <span dir="ltr">FR: ${item.fr}</span>
+            <span dir="rtl">AR: ${item.ar}</span>
+          </div>
+          <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.5;">${item.note[state.lang]}</p>
+        </button>
+      `).join("");
+      list.querySelectorAll(".vocab-card").forEach(card => {
+        card.addEventListener("click", () => speakText(book.vocab[Number(card.dataset.vidx)].word, "en"));
+      });
+    }
+
+    function renderQuiz(book) {
+      document.getElementById("quiz-heading").textContent = t("quizHeading");
+      document.getElementById("quiz-desc").textContent = t("quizDesc");
+      const savedAnswers = state.quizAnswers[book.id] || {};
+      const list = document.getElementById("quiz-list");
+      list.innerHTML = book.quiz.map((qItem, qIdx) => {
+        const picked = savedAnswers[qIdx];
+        const answered = typeof picked === "number";
+        const isCorrect = answered && picked === qItem.answer;
+        return `
+          <div class="card quiz-card">
+            <p style="margin:0;font-size:14px;font-weight:700;line-height:1.45;">${qIdx + 1}. ${qItem.q[state.lang]}</p>
+            <div class="stack-sm">
+              ${qItem.options.map((opt, oIdx) => {
+                let cls = "quiz-opt";
+                if (answered && oIdx === picked) cls += oIdx === qItem.answer ? " correct" : " wrong";
+                return `<button type="button" data-q="${qIdx}" data-o="${oIdx}" class="${cls}">${opt[state.lang]}</button>`;
+              }).join("")}
+            </div>
+            ${answered ? `<p style="margin:2px 0 0;font-size:12px;font-weight:700;color:${isCorrect ? "var(--success)" : "var(--error)"}">${isCorrect ? t("quizCorrect") : t("quizWrong")}</p>` : ""}
+          </div>
+        `;
+      }).join("");
+      list.querySelectorAll(".quiz-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qIdx = Number(btn.dataset.q);
+          const oIdx = Number(btn.dataset.o);
+          if (!state.quizAnswers[book.id]) state.quizAnswers[book.id] = {};
+          state.quizAnswers[book.id][qIdx] = oIdx;
+          saveState();
+          renderQuiz(book);
+        });
+      });
+    }
+
+    function openInstallModal() {
+      const copy = INSTALL_COPY[state.lang];
+      document.getElementById("modal-title").textContent = copy.title;
+      document.getElementById("modal-steps").innerHTML = copy.steps.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("modal-close-btn").textContent = copy.ok;
+      document.getElementById("install-modal").classList.remove("hidden");
+    }
+
+    // Listeners
+    document.getElementById("theme-btn").addEventListener("click", () => {
+      const nextIdx = (THEMES.indexOf(state.theme) + 1) % THEMES.length;
+      state.theme = THEMES[nextIdx];
+      saveState();
+      applyTheme();
+    });
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        stopSpeech();
+        const nextLang = btn.dataset.lang;
+        if (state.subLang === nextLang) state.subLang = nextLang === "en" ? "ar" : "en";
+        state.lang = nextLang;
+        saveState();
+        applyDirectionAndLanguageUI();
+        if (currentBookId) renderReader();
+        else renderLibrary();
+      });
+    });
+
+    document.getElementById("back-btn").addEventListener("click", () => {
+      stopSpeech();
+      currentBookId = null;
+      renderLibrary();
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderLibrary();
+    });
+
+    document.getElementById("bookmark-btn").addEventListener("click", () => {
+      if (!currentBookId) return;
+      const idx = state.bookmarks.indexOf(currentBookId);
+      if (idx >= 0) state.bookmarks.splice(idx, 1);
+      else state.bookmarks.push(currentBookId);
+      saveState();
+      renderReader();
+    });
+
+    document.querySelectorAll(".reader-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        stopSpeech();
+        currentReaderTab = btn.dataset.tab;
+        renderReader();
+      });
+    });
+
+    document.getElementById("tools-toggle-btn").addEventListener("click", () => {
+      showSettings = !showSettings;
+      document.getElementById("reader-settings").classList.toggle("hidden", !showSettings);
+    });
+
+    document.querySelectorAll(".sublang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.sublang;
+        if (val === state.lang) return;
+        state.subLang = val;
+        peekParagraphs.clear();
+        saveState();
+        renderReader();
+      });
+    });
+
+    document.getElementById("quick-bilingual-btn").addEventListener("click", () => {
+      state.subLang = getEffectiveSubLang() ? "off" : (state.lang === "en" ? "ar" : "en");
+      peekParagraphs.clear();
+      saveState();
+      renderReader();
+    });
+
+    document.getElementById("font-dec-btn").addEventListener("click", () => {
+      state.fontScale = Math.max(0.85, Number((state.fontScale - 0.1).toFixed(2)));
+      saveState();
+      if (currentBookId) renderReader();
+    });
+
+    document.getElementById("font-inc-btn").addEventListener("click", () => {
+      state.fontScale = Math.min(1.4, Number((state.fontScale + 0.1).toFixed(2)));
+      saveState();
+      if (currentBookId) renderReader();
+    });
+
+    document.getElementById("audio-btn").addEventListener("click", () => {
+      if (isSpeaking) { stopSpeech(); return; }
+      const book = getBook(currentBookId);
+      if (!book) return;
+      const ch = book.chapters[currentChapterIdx];
+      const text = [ch.title[state.lang], ...ch.paragraphs.map(p => p[state.lang]), ch.takeaway[state.lang]].join(". ");
+      speakText(text, state.lang);
+    });
+
+    document.getElementById("prev-chapter-btn").addEventListener("click", () => {
+      if (!currentBookId || currentChapterIdx <= 0) return;
+      stopSpeech();
+      currentChapterIdx -= 1;
+      state.lastChapter[currentBookId] = currentChapterIdx;
+      peekParagraphs.clear();
+      saveState();
+      renderReader();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("next-chapter-btn").addEventListener("click", () => {
+      const book = getBook(currentBookId);
+      if (!book || currentChapterIdx >= book.chapters.length - 1) return;
+      stopSpeech();
+      currentChapterIdx += 1;
+      state.lastChapter[currentBookId] = currentChapterIdx;
+      peekParagraphs.clear();
+      saveState();
+      renderReader();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("mark-done-btn").addEventListener("click", () => {
+      const book = getBook(currentBookId);
+      if (!book) return;
+      if (!state.completed[book.id]) state.completed[book.id] = [];
+      const arr = state.completed[book.id];
+      const idx = arr.indexOf(currentChapterIdx);
+      if (idx >= 0) {
+        arr.splice(idx, 1);
+      } else {
+        arr.push(currentChapterIdx);
+        if (currentChapterIdx < book.chapters.length - 1) {
+          currentChapterIdx += 1;
+          state.lastChapter[book.id] = currentChapterIdx;
+          peekParagraphs.clear();
+        }
+      }
+      saveState();
+      renderReader();
+    });
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      updateInstallBanner();
+    });
+
+    document.getElementById("install-action-btn").addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (choice && choice.outcome === "accepted") {
+          state.installDismissed = true;
+          saveState();
+          updateInstallBanner();
+        }
+      } else {
+        openInstallModal();
+      }
+    });
+
+    document.getElementById("install-close-btn").addEventListener("click", () => {
+      state.installDismissed = true;
+      saveState();
+      updateInstallBanner();
+    });
+
+    document.getElementById("modal-close-btn").addEventListener("click", () => {
+      document.getElementById("install-modal").classList.add("hidden");
+    });
+    document.getElementById("install-modal").addEventListener("click", (e) => {
+      if (e.target.id === "install-modal") e.target.classList.add("hidden");
+    });
+
+    // Register Service Worker for offline reading & PWA install
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    // Init
+    applyTheme();
+    applyDirectionAndLanguageUI();
+    renderLibrary();
+  </script>
+</body>
+</html>
