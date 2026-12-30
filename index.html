@@ -454,7 +454,10 @@
 
         <!-- TAB READ -->
         <div id="tab-read" class="stack-md">
-          <div id="chapter-pills" class="chips-row no-scrollbar"></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <select id="chapter-select" aria-label="Select chapter" style="width:100%;height:40px;padding:0 12px;border-radius:12px;background:var(--surface);border:1px solid var(--border);color:var(--fg);font-size:13px;font-weight:600;outline:none;"></select>
+            <div id="chapter-pills" class="chips-row no-scrollbar"></div>
+          </div>
           <article class="card chapter-card">
             <div class="chapter-head">
               <div style="min-width:0;">
@@ -659,6 +662,683 @@
     };
 
     const BOOKS = [
+      {
+      "id": "law-of-attraction",
+      "category": "mindset",
+      "year": "1906",
+      "minutes": 32,
+      "palette": [
+            "#5B3A1E",
+            "#B8860B",
+            "#FEF3C7"
+      ],
+      "motif": "sun",
+      "title": {
+            "en": "The Law of Attraction",
+            "fr": "La Loi de l'Attraction",
+            "ar": "قانون الجذب"
+      },
+      "author": {
+            "en": "William Walker Atkinson",
+            "fr": "William Walker Atkinson",
+            "ar": "ويليام ووكر أتكينسون"
+      },
+      "tagline": {
+            "en": "Complete 16-chapter classic on thought energy, focused intention, emotional mastery, and attracting growth through mindset and action.",
+            "fr": "Classique complet en 16 chapitres sur la force de la pensée, l'intention claire, la maîtrise émotionnelle et l'action.",
+            "ar": "الكتاب الكلاسيكي الكامل في 16 فصلاً حول قوة الأفكار، التركيز الذهني، التحكم في المشاعر، وجذب النجاح عبر العقلية والعمل."
+      },
+      "chapters": [
+            {
+                  "title": {
+                        "en": "The Law of Attraction in the Thought World",
+                        "fr": "La loi de l'attraction dans le monde de la pensée",
+                        "ar": "قانون الجذب في عالم الأفكار"
+                  },
+                  "paragraphs": [
+                        {
+                              "en": "Every physical law in nature operates consistently, and William Walker Atkinson begins this classic book by explaining that the mental world follows a clear principle too: like attracts like. The dominant thoughts you hold day after day quietly act like a magnet, drawing toward you similar moods, conversations, habits, and opportunities.",
+                              "fr": "Chaque loi de la nature agit avec constance, et William Walker Atkinson ouvre ce classique en expliquant que le monde mental suit aussi un principe clair : ce qui se ressemble s'attire. Vos pensées dominantes agissent chaque jour comme un aimant, attirant des humeurs, des habitudes et des opportunités semblables.",
+                              "ar": "تعمل كل قوانين الطبيعة بانتظام وثبات، ويبدأ ويليام ووكر أتكينسون هذا الكتاب الكلاسيكي بتوضيح أن عالم العقل يخضع أيضاً لمبدأ واضح: الشبيه يجذب شبيهه. فالأفكار السائدة التي تحملها في ذهنك يوماً بعد يوم تعمل بصمت كالمغناطيس، فتجذب إليك مشاعر وعادات ومواقف وفرصاً من نفس طبيعتها."
+                        },
+                        {
+                              "en": "Notice how a person filled with constant complaint and suspicion always seems to encounter frustrating people and obstacles. Meanwhile, a person who carries calm confidence, curiosity, and readiness notices open doors and helpful allies in the very same environment. Your inner lens determines what you spot and how you respond.",
+                              "fr": "Remarquez comment une personne remplie de plaintes et de méfiance semble toujours croiser des obstacles et des gens difficiles. À l'inverse, une personne confiante, curieuse et prête remarque des portes ouvertes et des alliés dans le même environnement. Votre regard intérieur guide ce que vous percevez.",
+                              "ar": "لاحظ كيف أن الشخص الممتلئ بالشكوى الدائمة وسوء الظن يبدو دائماً وكأنه يصادف أشخاصاً مزعجين وعقبات متكررة. بينما الشخص الذي يحمل ثقة هادئة وفضولاً واستعداداً يلاحظ الأبواب المفتوحة والفرص والمساعدين في نفس البيئة تماماً. عدستك الداخلية هي التي تحدد ما تراه وكيف تستجيب له."
+                        },
+                        {
+                              "en": "This law is not magic that replaces effort; it is the starting point of every meaningful achievement. When you consciously choose courageous, constructive thoughts instead of fearful ones, you begin aligning your attention, energy, and daily actions with the life you truly want to build.",
+                              "fr": "Cette loi n'est pas une magie qui remplace l'effort ; c'est le point de départ de toute réussite durable. En choisissant consciemment des pensées constructives plutôt que craintives, vous alignez votre attention, votre énergie et vos actions quotidiennes sur la vie que vous voulez bâtir.",
+                              "ar": "هذا القانون ليس سحراً يغني عن العمل، بل هو نقطة البداية لكل إنجاز حقيقي. عندما تختار بوعي أفكاراً شجاعة وبنّاءة بدلاً من الأفكار المليئة بالخوف، تبدأ تلقائياً في توجيه انتباهك وطاقتك وأفعالك اليومية نحو الحياة التي تريد بناءها حقاً."
+                        }
+                  ],
+                  "takeaway": {
+                        "en": "Pay attention to your dominant inner dialogue today — what you focus on repeatedly is what you invite into your life.",
+                        "fr": "Observez votre dialogue intérieur dominant aujourd'hui : ce sur quoi vous vous concentrez sans cesse est ce que vous attirez.",
+                        "ar": "راقب حوارك الداخلي السائد اليوم — فما تركز عليه باستمرار هو ما تدعوه ليكون جزءاً من حياتك."
+                  }
+            },
+            {
+                  "title": {
+                        "en": "Thought Waves and Their Reproduction",
+                        "fr": "Les ondes de pensée et leur rayonnement",
+                        "ar": "موجات الأفكار وتأثيرها المتبادل"
+                  },
+                  "paragraphs": [
+                        {
+                              "en": "Thoughts are not trapped silently inside your skull; they express themselves through your posture, tone of voice, facial expression, and the energy you bring into a room. Just as a stone dropped into still water sends out expanding rings, your inner state radiates outward and influences the atmosphere around you.",
+                              "fr": "Les pensées ne restent pas enfermées dans votre tête ; elles s'expriment par votre posture, votre voix, votre regard et l'énergie que vous apportez dans une pièce. Comme une pierre jetée dans l'eau crée des cercles qui s'élargissent, votre état intérieur rayonne autour de vous.",
+                              "ar": "الأفكار لا تبقى محبوسة بصمت داخل رأسك، بل تظهر في وقفتك ونبرة صوتك وملامح وجهك والطاقة التي تنشرها حين تدخل أي مكان. تماماً كالحجر الذي يُلقى في ماء ساكن فيصنع دوائر متسعة، فإن حالتك الذهنية تشعّ نحو الخارج وتؤثر في الأجواء من حولك."
+                        },
+                        {
+                              "en": "Have you ever walked into a meeting where someone was visibly calm and optimistic, and felt your own tension melt away? Or felt drained after spending ten minutes with someone obsessed with panic and anger? Minds naturally echo and reproduce the emotional tone they stay tuned to.",
+                              "fr": "Avez-vous déjà ressenti votre stress disparaître en parlant avec quelqu'un de calme et optimiste ? Ou vous êtes-vous senti vidé après dix minutes avec une personne en colère ? L'esprit reproduit naturellement le ton émotionnel auquel il s'accorde.",
+                              "ar": "هل سبق أن جلست مع شخص هادئ ومتفائل فشعرت بأن توترك يذوب تلقائياً؟ أو شعرت باستنزاف طاقتك بعد عشر دقائق فقط مع شخص غارق في الغضب والذعر؟ العقول بطبيعتها تعكس وتكرّر النغمة الشعورية التي تنسجم معها."
+                        },
+                        {
+                              "en": "Because you are both a broadcaster and a receiver of mental tone, you hold a real responsibility for your own climate. Choose to send out steadiness, kindness, and determination, and surround yourself with books, ideas, and people whose outlook strengthens your own.",
+                              "fr": "Parce que vous êtes à la fois émetteur et récepteur d'énergie mentale, vous êtes responsable de votre climat intérieur. Choisissez de diffuser calme, bienveillance et détermination, et entourez-vous de lectures et de personnes qui vous élèvent.",
+                              "ar": "لأنك في الوقت نفسه مُرسِل ومُستقبِل للحالة الذهنية، فإنك تتحمل مسؤولية حقيقية عن مناخك الداخلي. اختر أن تبثّ الهدوء واللطف والعزيمة، وأحط نفسك بالكتب والأفكار والأشخاص الذين تقوّي نظرتهم عزيمتك."
+                        }
+                  ],
+                  "takeaway": {
+                        "en": "Before entering any conversation, consciously choose the calm, constructive energy you want to bring into the room.",
+                        "fr": "Avant chaque conversation, choisissez consciemment l'énergie calme et positive que vous souhaitez apporter.",
+                        "ar": "قبل الدخول في أي حديث أو لقاء، اختر بوعي الطاقة الهادئة والإيجابية التي تريد نشرها."
+                  }
+            },
+            {
+                  "title": {
+                        "en": "A Talk About the Mind",
+                        "fr": "Comprendre le fonctionnement de l'esprit",
+                        "ar": "حديث حول كيفية عمل العقل"
+                  },
+                  "paragraphs": [
+                        {
+                              "en": "To direct your thoughts effectively, you must understand how the mind works on two connected levels. The conscious mind is the awake thinker that observes, reasons, chooses, and decides. Beneath it works the subconscious mind — a vast, faithful storehouse that remembers every repeated impression and runs your automatic habits.",
+                              "fr": "Pour bien diriger vos pensées, il faut comprendre les deux niveaux de l'esprit. Le conscient observe, réfléchit et décide. Sous lui travaille le subconscient : un vaste réservoir fidèle qui enregistre chaque impression répétée et pilote vos habitudes automatiques.",
+                              "ar": "لتوجيه أفكارك بفعالية، يجب أن تفهم أن العقل يعمل على مستويين مترابطين. العقل الواعي هو المفكر اليقظ الذي يراقب ويحلل ويختار ويقرر. وتحته يعمل العقل الباطن — وهو مخزن واسع وأمين يحفظ كل انطباع متكرر ويدير عاداتك التلقائية."
+                        },
+                        {
+                              "en": "Think of the conscious mind as the captain of a ship and the subconscious as the crew below deck. The crew does not argue with orders; it faithfully executes whatever instructions the captain repeats most often. If you repeatedly tell yourself 'I always fail' or 'I am bad at learning,' the crew obeys that script.",
+                              "fr": "Voyez le conscient comme le capitaine d'un navire et le subconscient comme l'équipage. L'équipage ne discute pas les ordres : il exécute fidèlement ce que le capitaine répète le plus souvent. Si vous répétez « j'échoue toujours », l'équipage suit ce scénario.",
+                              "ar": "تخيّل العقل الواعي كربّان السفينة، والعقل الباطن كطاقم البحارة في الأسفل. الطاقم لا يجادل الأوامر، بل ينفذ بإخلاص كل تعليمات يكررها الربّان باستمرار. فإذا كررت لنفسك «أنا أفشل دائماً» أو «أنا ضعيف في التعلم»، فإن العقل الباطن يطبق هذه البرمجة."
+                        },
+                        {
+                              "en": "The empowering news is that you can give better orders starting today. By feeding your mind clear, truthful, encouraging instructions — backed by small daily proofs — your subconscious gradually reorganizes your confidence, memory, and automatic responses in your favor.",
+                              "fr": "La bonne nouvelle est que vous pouvez donner de meilleurs ordres dès aujourd'hui. En nourrissant votre esprit d'instructions claires et encourageantes — appuyées par de petites preuves quotidiennes — votre subconscient réorganise peu à peu votre confiance.",
+                              "ar": "والخبر المفرح هو أنك تستطيع إعطاء أوامر أفضل بدءاً من اليوم. عندما تغذي عقلك بتعليمات واضحة وصادقة ومشجعة — مدعومة بخطوات صغيرة يومية — يعيد العقل الباطن تدريجياً تنظيم ثقتك وذاكرتك وردود أفعالك لصالحك."
+                        }
+                  ],
+                  "takeaway": {
+                        "en": "Speak to yourself like a wise captain: replace self-defeating labels with clear, growth-oriented instructions.",
+                        "fr": "Parlez-vous comme un capitaine sage : remplacez les étiquettes négatives par des instructions tournées vers le progrès.",
+                        "ar": "خاطب نفسك كربّان حكيم: استبدل الأوصاف السلبية بتعليمات واضحة تدعم تطورك."
+                  }
+            },
+            {
+                  "title": {
+                        "en": "Mind Building",
+                        "fr": "Construire son esprit jour après jour",
+                        "ar": "بناء العقل خطوة بخطوة"
+                  },
+                  "paragraphs": [
+                        {
+                              "en": "Many people believe their personality, intelligence, and courage are fixed forever at birth. Atkinson strongly rejects that fatalistic view. Just as an athlete builds muscle through daily training and healthy food, you can deliberately build a stronger, sharper, and calmer mind at any stage of life.",
+                              "fr": "Beaucoup croient que leur caractère et leur courage sont figés à la naissance. Atkinson rejette cette idée. Comme un athlète renforce ses muscles par l'entraînement quotidien, vous pouvez construire volontairement un esprit plus fort et plus lucide à tout âge.",
+                              "ar": "يعتقد كثير من الناس أن شخصيتهم وذكاءهم وشجاعتهم صفات ثابتة لا تتغير منذ الولادة. لكن أتكينسون يرفض هذه النظرة المستسلمة بقوة. فكما يبني الرياضي عضلاته بالتدريب اليومي والغذاء الصحي، يمكنك أنت أيضاً بناء عقل أقوى وأذكى وأهدأ في أي مرحلة من حياتك."
+                        },
+                        {
+                              "en": "Mind building requires selecting the mental materials you consume. Every book you read, every skill you practice, and every noble example you study becomes a brick in your mental architecture. Poor materials — envy, idle worry, and shallow gossip — build a fragile house.",
+                              "fr": "Construire son esprit demande de choisir ses matériaux mentaux. Chaque livre lu, chaque compétence pratiquée et chaque bon exemple étudié devient une brique solide. Les mauvais matériaux — envie, inquiétude stérile et commérages — bâtissent une maison fragile.",
+                              "ar": "يتطلب بناء العقل اختيار المواد الذهنية التي تستهلكها بعناية. كل كتاب تقرؤه، وكل مهارة تتدرب عليها، وكل قدوة حسنة تتأملها تصبح لبنة قوية في بنائك العقلي. أما المواد الرديئة — كالحسد والقلق الفارغ والقيل والقال — فلا تبني إلا بيتاً هشاً."
+                        },
+                        {
+                              "en": "Stand guard at the doorway of your attention. Ask yourself regularly: 'Does this thought make me stronger, wiser, and more capable?' Keep what builds you up, and firmly dismiss what tears you down.",
+                              "fr": "Montez la garde à la porte de votre attention. Demandez-vous régulièrement : « Cette pensée me rend-elle plus fort, plus sage et plus capable ? » Gardez ce qui vous construit et écartez ce qui vous affaiblit.",
+                              "ar": "قف حارساً على باب انتباهك. اسأل نفسك بانتظام: «هل هذه الفكرة تجعلني أقوى وأحكم وأكثر قدرة؟» احتفظ بما يبنيك، واصرف بحزم كل ما يهدم طاقتك."
+                        }
+                  ],
+                  "takeaway": {
+                        "en": "Audit your daily mental diet today: add one inspiring source of learning and cut out one source of pointless stress.",
+                        "fr": "Faites le tri dans votre alimentation mentale : ajoutez une source d'apprentissage inspirante et supprimez une source de stress inutile.",
+                        "ar": "راجع غذاءك الذهني اليومي: أضف مصدراً واحداً مفيداً للتعلم، وتخلص من مصدر واحد للتوتر الفارغ."
+                  }
+            },
+            {
+                  "title": {
+                        "en": "The Secret of the Will",
+                        "fr": "Le secret de la volonté",
+                        "ar": "سرّ قوة الإرادة"
+                  },
+                  "paragraphs": [
+                        {
+                              "en": "Willpower is often misunderstood as grinding your teeth and fighting yourself with exhausting force. Atkinson reveals a deeper secret: true will is calm, steady direction of attention. You do not defeat a bad thought by wrestling with it angrily; you starve it by calmly turning your spotlight onto a better thought.",
+                              "fr": "On confond souvent la volonté avec un effort tendu et épuisant. Atkinson révèle un secret plus profond : la vraie volonté est la direction calme et constante de l'attention. On ne vainc pas une mauvaise pensée en la combattant avec colère, mais en tournant calmement son attention vers une meilleure.",
+                              "ar": "غالباً ما يُفهم خطأً أن قوة الإرادة هي الصراع العنيف والضغط المرهق على النفس. لكن أتكينسون يكشف سراً أعمق: الإرادة الحقيقية هي التوجيه الهادئ والثابت للانتباه. أنت لا تهزم الفكرة السلبية بمصارعتها بغضب، بل تضعفها بتحويل تركيزك بهدوء نحو فكرة أفضل."
+                        },
+                        {
+                              "en": "Every day offers dozens of small workouts for your will. Finishing a chapter when you feel lazy, keeping a promise to yourself, or pausing before checking distractions strengthens your internal steering wheel far more than dramatic resolutions made once a year.",
+                              "fr": "Chaque journée offre des exercices simples pour entraîner votre volonté. Finir un chapitre malgré la paresse, tenir une petite promesse ou résister à une distraction renforce votre maîtrise bien plus que de grandes résolutions rares.",
+                              "ar": "يقدم لك كل يوم عشرات التمارين البسيطة لتقوية إرادتك. إنهاء فصل من كتاب حين تشعر بالكسل، أو الوفاء بوعد قطعته لنفسك، أو التوقف لحظة قبل الانشغال بالملهيات، يقوّي عجلة القيادة الداخلية لديك أكثر بكثير من قرارات كبرى حماسية تُنسى بعد أيام."
+                        },
+                        {
+                              "en": "When you know what you want and gently bring your focus back to it again and again, your will becomes quiet steel — unhurried, unshaken, and remarkably effective.",
+                              "fr": "Lorsque vous savez ce que vous voulez et ramenez doucement votre attention dessus encore et encore, votre volonté devient une force tranquille, solide et efficace.",
+                              "ar": "عندما تعرف ما تريده وتعيد تركيزك إليه بلطف وثبات مرة بعد مرة، تصبح إرادتك كالفولاذ الهادئ — غير متسرعة، ولا مهتزة، وذات أثر عظيم."
+                        }
+                  ],
+                  "takeaway": {
+                        "en": "Practice gentle persistence today: finish one small task you normally postpone, simply to strengthen your will.",
+                        "fr": "Pratiquez la constance douce aujourd'hui : terminez une petite tâche que vous reportez souvent pour muscler votre volonté.",
+                        "ar": "تدرّب على الإصرار الهادئ اليوم: أنجز مهمة صغيرة اعتدت تأجيلها فقط لتقوية عضلة إرادتك."
+                  }
+            },
+            {
+                  "title": {
+                        "en": "Becoming Immune to Negative Thought",
+                        "fr": "Devenir immunisé contre les pensées négatives",
+                        "ar": "كيف تحصّن نفسك ضد الأفكار السلبية"
+                  },
+                  "paragraphs": [
+                        {
+                              "en": "In everyday life you will inevitably meet pessimism, criticism, and gloomy predictions from others. You cannot silence every negative voice around you, but you can build mental immunity so those suggestions bounce off you instead of taking root inside your heart.",
+                              "fr": "Dans la vie quotidienne, vous croiserez forcément le pessimisme, la critique et les prédictions sombres. Vous ne pouvez pas faire taire toutes ces voix, mais vous pouvez développer une immunité mentale pour qu'elles glissent sur vous sans prendre racine.",
+                              "ar": "في الحياة اليومية ستقابل حتماً التشاؤم والانتقادات والتوقعات المحبطة من الآخرين. لا يمكنك إسكات كل صوت سلبي من حولك، لكنك تستطيع بناء مناعة ذهنية تجعل تلك الإيحاءات ترتد عنك بدلاً من أن تتجذر في قلبك."
+                        },
+                        {
+                              "en": "Negative suggestions only gain power when you accept them and agree with fear. When someone says 'Nothing works out' or 'It is too hard,' quietly affirm inside yourself: 'That is their outlook, not my reality. I choose clarity, preparation, and courage.'",
+                              "fr": "Les suggestions négatives n'ont de pouvoir que si vous les acceptez par peur. Quand quelqu'un dit « rien ne marche » ou « c'est impossible », affirmez calmement en vous : « C'est son point de vue, pas ma réalité. »",
+                              "ar": "لا تكتسب الإيحاءات السلبية أي قوة إلا عندما تقبلها وتوافق عليها بدافع الخوف. حين يقول أحدهم «لا شيء ينجح» أو «الأمر مستحيل»، أكّد لنفسك بهدوء في داخلك: «تلك نظرته هو، وليست واقعي أنا. أنا أختار الوضوح والاستعداد والشجاعة»."
+                        },
+                        {
+                              "en": "Maintain a positive, grounded mental standard the way a healthy body resists illness. Regular learning, gratitude, good sleep, and purposeful work create an inner shield that fear and cynicism cannot easily penetrate.",
+                              "fr": "Gardez un état mental solide comme un corps sain résiste aux maladies. L'apprentissage régulier, la gratitude, un bon sommeil et un travail utile créent un bouclier intérieur face au doute.",
+                              "ar": "حافظ على مستوى ذهني إيجابي ومتوازن كما يقاوم الجسد السليم الأمراض. التعلم المستمر والامتنان والنوم الجيد والعمل الهادف تصنع لك درعاً داخلياً يصعب على الخوف والإحباط اختراقه."
+                        }
+                  ],
+                  "takeaway": {
+                        "en": "When you hear discouraging talk today, politely step back and refuse to repeat it in your own mind.",
+                        "fr": "Face à des paroles décourageantes aujourd'hui, prenez du recul poliment et refusez de les répéter dans votre esprit.",
+                        "ar": "عندما تسمع كلاماً محبطاً اليوم، تراجع عنه بلطف وارفض أن تكرره داخل عقلك."
+                  }
+            },
+            {
+                  "title": {
+                        "en": "The Transmutation of Negative Thought",
+                        "fr": "Transformer les pensées négatives en force",
+                        "ar": "تحويل الأفكار السلبية إلى طاقة إيجابية"
+                  },
+                  "paragraphs": [
+                        {
+                              "en": "No human being is free from moments of worry, anger, or discouragement. Trying to pretend you never feel them only creates frustration. Atkinson teaches a far wiser method: transmutation — deliberately converting dark emotional energy into its bright opposite.",
+                              "fr": "Aucun être humain n'échappe aux moments d'inquiétude, de colère ou de découragement. Faire semblant de ne rien sentir crée de la tension. Atkinson enseigne une méthode plus sage : la transmutation, qui transforme une énergie sombre en son contraire lumineux.",
+                              "ar": "لا يوجد إنسان لا يمر بلحظات من القلق أو الغضب أو الإحباط. ومحاولة التظاهر بأنك لا تشعر بها أبداً تزيد التوتر فقط. يعلّمنا أتكينسون طريقة أكثر حكمة: التحويل — أي تحويل الطاقة الشعورية المظلمة بوعي إلى نقيضها المشرق."
+                        },
+                        {
+                              "en": "Just as darkness disappears instantly the moment you switch on a lamp, worry cannot survive in the same instant as active problem-solving and gratitude. When fear whispers 'What if I fail?', transform it into 'What is one smart step I can practice right now to improve?'",
+                              "fr": "Comme l'obscurité disparaît dès qu'on allume une lampe, l'inquiétude s'efface devant l'action concrète et la gratitude. Quand la peur murmure « Et si j'échoue ? », transformez-la en « Quelle étape simple puis-je pratiquer maintenant ? »",
+                              "ar": "تماماً كما يختفي الظلام فوراً لحظة إشعال المصباح، لا يمكن للقلق أن يعيش في نفس اللحظة مع الحل العملي والامتنان. عندما يهمس الخوف «ماذا لو فشلت؟»، حوّله فوراً إلى: «ما هي الخطوة الذكية الواحدة التي يمكنني التدرب عليها الآن لأتطور؟»"
+                        },
+                        {
+                              "en": "Even envy or frustration holds raw energy you can redirect. Instead of resenting someone who succeeded, study what habits brought them there and turn that spark into motivation for your own craft.",
+                              "fr": "Même la frustration contient une énergie brute que vous pouvez rediriger. Au lieu d'envier la réussite d'autrui, étudiez ses bonnes habitudes et transformez cette étincelle en motivation personnelle.",
+                              "ar": "حتى الغيرة أو الإحباط يحتويان على طاقة خام يمكنك إعادة توجيهها. بدلاً من الاستياء ممن نجح، ادرس العادات التي أوصلته إلى هناك، وحوّل تلك الشرارة إلى دافع يخدم مهاراتك."
+                        }
+                  ],
+                  "takeaway": {
+                        "en": "Catch one worried thought today and immediately rewrite it as a constructive question or grateful truth.",
+                        "fr": "Repérez une pensée anxieuse aujourd'hui et reformulez-la aussitôt en question constructive.",
+                        "ar": "التقط فكرة قلقة واحدة اليوم وأعد صياغتها فوراً على شكل سؤال عملي بنّاء أو حقيقة تدعو للامتنان."
+                  }
+            },
+            {
+                  "title": {
+                        "en": "The Law of Mental Control",
+                        "fr": "La loi de la maîtrise mentale",
+                        "ar": "قانون التحكم العقلي"
+                  },
+                  "paragraphs": [
+                        {
+                              "en": "Your mind is a brilliant servant, yet a chaotic master if left unsupervised. Without training, thoughts jump wildly from old regrets to imaginary disasters, draining your focus before noon. Mental control begins when you realize a simple truth: you are the observer behind your thoughts, not a helpless prisoner of them.",
+                              "fr": "Votre esprit est un merveilleux serviteur, mais un maître chaotique s'il est laissé sans guide. Sans entraînement, les pensées sautent des regrets passés aux peurs futures. La maîtrise commence quand vous réalisez que vous êtes l'observateur de vos pensées, pas leur prisonnier.",
+                              "ar": "عقلك خادم بارع، لكنه يصبح سيداً فوضوياً إذا تُرك بلا إشراف. فمن دون تدريب، تقفز الأفكار بعشوائية بين ندم الماضي ومخاوف المستقبل، فتستنزف تركيزك قبل منتصف النهار. يبدأ التحكم العقلي حين تدرك حقيقة بسيطة: أنت المراقب الذي يقف خلف أفكارك، ولست سجيناً عاجزاً أمامها."
+                        },
+                        {
+                              "en": "Practice a two-minute focus exercise daily: pick a single clear idea, goal, or page of a book and hold your full attention on it. Every time your mind wanders off to distractions, notice it without anger and calmly bring it back. Each return is a repetition that builds deep concentration.",
+                              "fr": "Pratiquez deux minutes de concentration pure chaque jour : choisissez une idée précise ou une page et gardez toute votre attention dessus. Chaque fois que votre esprit s'égare, ramenez-le calmement sans colère.",
+                              "ar": "تدرّب على تمرين تركيز لمدة دقيقتين يومياً: اختر فكرة واحدة واضحة أو صفحة من كتاب ووجّه انتباهك الكامل إليها. كلما شرد ذهنك نحو الملهيات، لاحظ ذلك دون غضب وأعده بهدوء. كل عودة للتركيز هي تمرين يبني لديك عمق الانتباه."
+                        },
+                        {
+                              "en": "A controlled mind accomplishes in two focused hours what a scattered mind struggles to finish in a whole week. Mastery over your attention is the foundation of peace, learning, and excellence.",
+                              "fr": "Un esprit maîtrisé accomplit en deux heures concentrées ce qu'un esprit dispersé peine à finir en une semaine. La maîtrise de l'attention est la base de la paix et de l'excellence.",
+                              "ar": "العقل المنضبط ينجز في ساعتين من التركيز ما يعجز العقل المشتت عن إنهائه في أسبوع كامل. التحكم في انتباهك هو الأساس الحقيقي للسلام النفسي والتعلم والتميز."
+                        }
+                  ],
+                  "takeaway": {
+                        "en": "Do one 10-minute session of single-task reading or work today with your phone notifications silenced.",
+                        "fr": "Faites aujourd'hui une session de 10 minutes de lecture ou de travail sur une seule tâche sans notifications.",
+                        "ar": "خصّص 10 دقائق اليوم للقراءة أو العمل على مهمة واحدة فقط مع كتم الإشعارات."
+                  }
+            },
+            {
+                  "title": {
+                        "en": "Asserting the Life Force",
+                        "fr": "Affirmer sa vitalité intérieure",
+                        "ar": "تفعيل طاقة الحياة والثقة"
+                  },
+                  "paragraphs": [
+                        {
+                              "en": "Confidence and vitality are not reserved for a lucky minority; they are natural forces already alive within you. Yet hesitation, slumped posture, and apologetic self-talk quietly shrink that energy until you feel smaller than your real potential.",
+                              "fr": "La confiance et la vitalité ne sont pas réservées à quelques chanceux ; ce sont des forces naturelles déjà présentes en vous. L'hésitation et le discours intérieur négatif réduisent silencieusement cette énergie.",
+                              "ar": "الثقة والحيوية ليستا حكراً على فئة محظوظة، بل هما طاقتان طبيعيتان موجودتان بداخلك بالفعل. غير أن التردد والانكماش والحديث السلبي مع الذات يقلّصان تلك الطاقة بصمت حتى تشعر بأنك أصغر من قدراتك الحقيقية."
+                        },
+                        {
+                              "en": "Atkinson advises asserting your inner strength through both mind and body. Stand tall, breathe deeply, speak clearly, and meet each morning with an active spirit: 'I am alive, I am capable of learning, and I will make today count.' Physical posture and mental courage reinforce each other immediately.",
+                              "fr": "Atkinson conseille d'affirmer votre force par l'esprit et par le corps. Tenez-vous droit, respirez profondément, parlez clairement et accueillez chaque matin avec élan : « Je suis capable d'apprendre et d'avancer aujourd'hui. »",
+                              "ar": "ينصح أتكينسون بتأكيد قوتك الداخلية عبر العقل والجسد معاً. قف باستقامة، وتنفس بعمق، وتحدث بوضوح، واستقبل كل صباح بروح نشطة: «أنا حيّ، وقادر على التعلم، وسأجعل لهذا اليوم قيمة». فوضعية الجسد وشجاعة العقل يعزز كل منهما الآخر فوراً."
+                        },
+                        {
+                              "en": "When you approach challenges with quiet enthusiasm instead of dread, your energy rises to meet the task. People naturally respect and trust those who carry steady, grounded self-assurance.",
+                              "fr": "En abordant les défis avec un enthousiasme calme plutôt qu'avec crainte, votre énergie s'élève à la hauteur de la tâche. Les autres font naturellement confiance à une assurance posée.",
+                              "ar": "عندما تقبل على التحديات بحماس هادئ بدلاً من الرهبة، ترتفع طاقتك لتناسب حجم المهمة. ويمنح الناس احترامهم وثقتهم بشكل طبيعي لمن يحمل ثقة هادئة ومتزنة بالنفس."
+                        }
+                  ],
+                  "takeaway": {
+                        "en": "Straighten your posture, take three deep breaths, and step into your next task with calm confidence.",
+                        "fr": "Redressez votre posture, prenez trois grandes respirations et lancez votre prochaine tâche avec assurance.",
+                        "ar": "عدّل جلستك أو وقفتك، خذ ثلاثة أنفاس عميقة، وابدأ مهمتك القادمة بثقة هادئة."
+                  }
+            },
+            {
+                  "title": {
+                        "en": "Training the Habit Mind",
+                        "fr": "Éduquer l'esprit d'habitude",
+                        "ar": "تدريب عقل العادات"
+                  },
+                  "paragraphs": [
+                        {
+                              "en": "Much of what you do every day happens on autopilot — how you wake up, what you reach for when bored, and how you speak under stress. Atkinson calls this automatic system the habit mind. It saves energy by turning repeated actions into effortless grooves.",
+                              "fr": "Une grande partie de votre journée se déroule en pilote automatique : votre réveil, vos réflexes face à l'ennui ou au stress. Atkinson appelle cela l'esprit d'habitude, qui transforme les actes répétés en automatismes.",
+                              "ar": "جزء كبير مما تفعله يومياً يحدث بشكل تلقائي — كيف تستيقظ، وماذا تمسك حين تشعر بالملل، وكيف تتحدث تحت الضغط. يسمي أتكينسون هذا النظام التلقائي «عقل العادات»، لأنه يوفر الطاقة بتحويل الأفعال المتكررة إلى مسارات سهلة."
+                        },
+                        {
+                              "en": "The best way to break an unhelpful habit is not mere willpower against an empty void — it is installing a healthier habit in its exact place. If you usually waste evenings scrolling aimlessly, replace the first fifteen minutes with reading two pages or reviewing new English words.",
+                              "fr": "La meilleure façon de briser une mauvaise habitude n'est pas de lutter dans le vide, mais d'installer une meilleure habitude à sa place. Remplacez par exemple quinze minutes d'écran par quelques pages de lecture ou de vocabulaire.",
+                              "ar": "أفضل طريقة للتخلص من عادة ضارة ليست مجرد الصراع مع الفراغ، بل زرع عادة صحية في مكانها تماماً. فإذا كنت تضيّع المساء في التصفح العشوائي، استبدل أول ربع ساعة بقراءة صفحتين أو مراجعة كلمات إنجليزية جديدة."
+                        },
+                        {
+                              "en": "Be patient during the first few weeks while the new groove forms. Once a positive habit locks into your routine, consistency stops feeling heavy and begins carrying you forward automatically.",
+                              "fr": "Soyez patient les premières semaines pendant que la nouvelle habitude se forme. Une fois ancrée dans votre routine, la régularité devient naturelle et vous porte en avant.",
+                              "ar": "تحلّ بالصبر خلال الأسابيع الأولى ريثما يتشكّل المسار الجديد. فبمجرد أن تترسخ العادة الإيجابية في روتينك، تتوقف الاستمرارية عن كونها ثقيلة وتبدأ في حملك للأمام تلقائياً."
+                        }
+                  ],
+                  "takeaway": {
+                        "en": "Attach one tiny positive habit to something you already do daily, like reading one chapter right after breakfast or tea.",
+                        "fr": "Attachez une petite habitude positive à un moment déjà fixe, comme lire un chapitre juste après le petit-déjeuner.",
+                        "ar": "اربط عادة إيجابية صغيرة بشيء تفعله يومياً بالفعل، مثل قراءة فصل قصير بعد شرب الشاي أو القهوة."
+                  }
+            },
+            {
+                  "title": {
+                        "en": "The Psychology of Emotion",
+                        "fr": "La psychologie des émotions",
+                        "ar": "سيكولوجية المشاعر"
+                  },
+                  "paragraphs": [
+                        {
+                              "en": "Dry intellectual ideas rarely change a person's life until emotion breathes warmth into them. Emotion is the fuel that gives thoughts their momentum and color. You remember lessons you felt deeply far longer than facts you read coldly.",
+                              "fr": "Les idées purement théoriques changent rarement une vie tant que l'émotion ne leur donne pas vie. L'émotion est le carburant qui donne élan et couleur aux pensées. On retient bien mieux ce que l'on ressent profondément.",
+                              "ar": "نادراً ما تغيّر الأفكار النظرية الجافة حياة الإنسان ما لم تنفخ فيها المشاعر الحياة والحرارة. فالمشاعر هي الوقود الذي يمنح الأفكار زخمها ولونها؛ ولذلك تتذكر الدروس التي شعرت بها بعمق لفترة أطول بكثير من المعلومات التي قرأتها بفتور."
+                        },
+                        {
+                              "en": "Because emotions are so powerful, wisdom lies in guiding them rather than being dragged by them. Fear, jealousy, and bitterness narrow your vision and exhaust your body. Curiosity, hope, gratitude, and compassion expand your creativity and open your mind to solutions.",
+                              "fr": "Parce que les émotions sont puissantes, la sagesse consiste à les guider au lieu de les subir. La peur et l'amertume rétrécissent la vision ; la curiosité, l'espoir et la gratitude ouvrent l'esprit aux solutions.",
+                              "ar": "ولأن المشاعر بالغة القوة، فإن الحكمة تكمن في توجيهها لا الانجرار خلفها. فالخوف والغيرة والمرارة تضيّق رؤيتك وتنهك جسدك، أما الفضول والأمل والامتنان والرحمة فتوسّع إبداعك وتفتح ذهنك على الحلول."
+                        },
+                        {
+                              "en": "You can shift an emotional state gently by changing what you remember, what you appreciate, and what you do next. Pair your goals with genuine gratitude for the progress you already have, and your journey becomes joyful instead of tense.",
+                              "fr": "Vous pouvez apaiser une émotion en changeant ce que vous appréciez et votre prochaine action. Associez vos objectifs à une gratitude sincère pour vos progrès actuels afin d'avancer avec joie.",
+                              "ar": "يمكنك تعديل حالتك الشعورية بلطف عبر تغيير ما تستحضره في ذهنك وما تمتنّ له وما تفعله في اللحظة التالية. اربط أهدافك بامتنان صادق لما حققته بالفعل، وستصبح رحلتك ممتعة بدلاً من أن تكون متوترة."
+                        }
+                  ],
+                  "takeaway": {
+                        "en": "Name three specific things you are genuinely grateful for right now to lift your emotional tone.",
+                        "fr": "Nommez trois choses précises pour lesquelles vous ressentez de la gratitude maintenant afin d'élever votre état d'esprit.",
+                        "ar": "اذكر ثلاثة أمور محددة تشعر بالامتنان لها الآن لترفع حالتك الشعورية فوراً."
+                  }
+            },
+            {
+                  "title": {
+                        "en": "Developing New Brain-Cells",
+                        "fr": "Développer de nouvelles connexions mentales",
+                        "ar": "تطوير مسارات وخلايا دماغية جديدة"
+                  },
+                  "paragraphs": [
+                        {
+                              "en": "Long before modern neuroscience popularized the word neuroplasticity, Atkinson wrote that every time you practice a new thought pattern or skill, your brain physically adapts and grows fresh pathways to support it.",
+                              "fr": "Bien avant que les neurosciences ne popularisent la neuroplasticité, Atkinson écrivait que chaque nouvelle compétence ou pensée pratiquée amène le cerveau à créer de nouvelles connexions pour la soutenir.",
+                              "ar": "قبل أن تشيع كلمة «المرونة العصبية» في علم الأعصاب الحديث بزمن طويل، كتب أتكينسون أنك في كل مرة تتدرب فيها على نمط تفكير جديد أو مهارة جديدة، يتكيّف دماغك فعلياً ويبني مسارات جديدة لدعمها."
+                        },
+                        {
+                              "en": "This explains why learning a new language, a new trade, or a calmer way of reacting feels awkward during the first week — you are clearing a fresh trail through thick grass. With steady daily walks along that same trail, it turns into a smooth, wide road.",
+                              "fr": "Cela explique pourquoi apprendre une langue ou une nouvelle habitude paraît difficile la première semaine : vous tracez un nouveau sentier. Avec des pas réguliers chaque jour, ce sentier devient une route fluide.",
+                              "ar": "وهذا يفسر لماذا يبدو تعلم لغة جديدة أو مهنة جديدة أو طريقة أهدأ في الرد صعباً خلال الأسبوع الأول — فأنت تشق طريقاً جديداً وسط العشب الكثيف. لكن بالمشي اليومي المنتظم فوق نفس الطريق، يتحول إلى شارع واسع وممهّد."
+                        },
+                        {
+                              "en": "Never tell yourself 'I am too old' or 'My brain is not wired for this.' Every sincere effort you make today — even ten minutes of reading in English — physically upgrades your mental capacity for tomorrow.",
+                              "fr": "Ne vous dites jamais « je suis trop vieux » ou « je ne suis pas fait pour ça ». Chaque effort sincère aujourd'hui — même dix minutes de lecture — améliore concrètement vos capacités de demain.",
+                              "ar": "لا تقل لنفسك أبداً «لقد فات الأوان» أو «عقلي غير مهيأ لهذا». كل جهد صادق تبذله اليوم — حتى لو كان عشر دقائق من القراءة بالإنجليزية — يطوّر قدراتك الذهنية فعلياً لأجل الغد."
+                        }
+                  ],
+                  "takeaway": {
+                        "en": "Embrace beginner awkwardness as proof that your brain is actively building stronger new pathways.",
+                        "fr": "Accueillez la maladresse des débuts comme la preuve que votre cerveau construit de nouvelles connexions.",
+                        "ar": "تقبّل صعوبة البدايات باعتبارها دليلاً حقيقياً على أن دماغك يبني مسارات جديدة أقوى."
+                  }
+            },
+            {
+                  "title": {
+                        "en": "The Attractive Power — Desire Force",
+                        "fr": "La force d'attraction du désir sincère",
+                        "ar": "قوة الجذب — طاقة الرغبة الصادقة"
+                  },
+                  "paragraphs": [
+                        {
+                              "en": "Atkinson draws a sharp line between vague wishing and true desire force. Almost everyone idly wishes for success, fluency, or financial freedom, yet few feel a clear, burning desire strong enough to organize their time and priorities around it.",
+                              "fr": "Atkinson distingue nettement le simple souhait vague de la vraie force du désir. Presque tout le monde souhaite réussir, mais peu cultivent un désir clair assez fort pour organiser leur temps et leurs priorités.",
+                              "ar": "يرسم أتكينسون فرقاً حاسماً بين التمني العابر وبين قوة الرغبة الحقيقية. فالجميع تقريباً يتمنون النجاح أو إتقان اللغات أو الحرية المالية بشكل عابر، لكن قليلين هم من يحملون رغبة واضحة وصادقة تكفي لإعادة تنظيم وقتهم وأولوياتهم حولها."
+                        },
+                        {
+                              "en": "Strong, focused desire wakes up your creativity. When you deeply care about a meaningful goal, your mind naturally starts spotting resources, mentors, books, and solutions that you used to walk right past without noticing.",
+                              "fr": "Un désir fort et précis réveille votre créativité. Quand un objectif vous tient vraiment à cœur, votre esprit commence à repérer des ressources, des livres et des solutions que vous ne voyiez pas avant.",
+                              "ar": "الرغبة القوية والمركّزة توقظ إبداعك. فعندما تهتم بعمق بهدف له قيمة حقيقية عندك، يبدأ عقلك تلقائياً في التقاط الموارد والمرشدين والكتب والحلول التي كنت تمر بجانبها سابقاً دون أن تنتبه لها."
+                        },
+                        {
+                              "en": "Clarify your desire by writing it in concrete words. Instead of 'I wish life were better,' define what you truly want to learn, create, or contribute over the next year, and revisit that vision regularly.",
+                              "fr": "Clarifiez votre désir par écrit en termes concrets. Au lieu de « j'aimerais que tout aille mieux », écrivez ce que vous voulez vraiment apprendre ou construire cette année et relisez-le souvent.",
+                              "ar": "وضّح رغبتك بكتابتها في كلمات محددة وملموسة. بدلاً من «أتمنى أن تتحسن حياتي»، حدد بالضبط ما تريد تعلمه أو بناءه أو تقديمه خلال العام القادم، وراجع تلك الرؤية بانتظام."
+                        }
+                  ],
+                  "takeaway": {
+                        "en": "Write down one specific, inspiring goal for the next 6 months and why achieving it truly matters to you.",
+                        "fr": "Écrivez un objectif précis et motivant pour les 6 prochains mois et la raison profonde qui le rend important pour vous.",
+                        "ar": "اكتب هدفاً واحداً محدداً ومُلهمَاً للأشهر الستة القادمة، واكتب السبب الحقيقي لأهميته بالنسبة لك."
+                  }
+            },
+            {
+                  "title": {
+                        "en": "The Great Dynamic Forces",
+                        "fr": "Les grandes forces dynamiques",
+                        "ar": "القوى الديناميكية الكبرى"
+                  },
+                  "paragraphs": [
+                        {
+                              "en": "Desire alone is like a seed held in your pocket; to grow into a tree it must be combined with two other dynamic forces: confident expectation and persistent action. Together, these three forces turn invisible ideas into tangible results.",
+                              "fr": "Le désir seul est comme une graine gardée en poche ; pour pousser, il doit s'unir à deux autres forces : une attente confiante et une action persévérante. Ensemble, elles transforment une idée en réalité.",
+                              "ar": "الرغبة وحدها تشبه بذرة محفوظة في جيبك؛ ولكي تنمو وتصبح شجرة يجب أن تجتمع مع قوتين أخريين: التوقع الواثق، والعمل المثابر. معاً، تحوّل هذه القوى الثلاث الأفكار غير المرئية إلى نتائج ملموسة."
+                        },
+                        {
+                              "en": "Confident expectation means working as someone who genuinely expects progress, rather than secretly anticipating failure. When you expect growth, you ask sharper questions, stay patient through early mistakes, and keep improving your method.",
+                              "fr": "L'attente confiante consiste à agir comme quelqu'un qui croit vraiment au progrès plutôt que d'anticiper l'échec. Avec cette attitude, on pose de meilleures questions et on persévère malgré les erreurs initiales.",
+                              "ar": "التوقع الواثق يعني أن تعمل بعقلية شخص يتوقع التقدم حقاً، لا شخص ينتظر الفشل في قرارة نفسه. فعندما تتوقع النمو، تطرح أسئلة أذكى، وتصبر على أخطاء البداية، وتواصل تحسين طريقتك."
+                        },
+                        {
+                              "en": "Never fall into the trap of daydreaming without doing. Thought opens the door and draws the blueprint, while daily disciplined work lays every stone of the building.",
+                              "fr": "Ne tombez jamais dans le piège de rêver sans agir. La pensée trace le plan, mais le travail quotidien discipliné pose chaque pierre de l'édifice.",
+                              "ar": "لا تقع أبداً في فخ أحلام اليقظة دون عمل. الفكر يفتح الباب ويرسم المخطط، بينما العمل اليومي المنضبط هو الذي يضع كل حجر في البناء."
+                        }
+                  ],
+                  "takeaway": {
+                        "en": "Pair your biggest goal with one concrete action you will complete before the end of today.",
+                        "fr": "Associez votre plus grand objectif à une action concrète à accomplir avant la fin de la journée.",
+                        "ar": "اربط أكبر هدف لديك بخطوة عملية واحدة تنجزها قبل نهاية اليوم."
+                  }
+            },
+            {
+                  "title": {
+                        "en": "Claiming Your Own",
+                        "fr": "Prendre sa place avec assurance",
+                        "ar": "استحقاقك والمبادرة لفرصك"
+                  },
+                  "paragraphs": [
+                        {
+                              "en": "Many capable people miss real opportunities not because they lack talent, but because they hesitate on the sidelines waiting for permission. Atkinson urges you to step forward with quiet dignity and claim the growth, skills, and contribution you have worked to earn.",
+                              "fr": "Beaucoup de personnes capables manquent de belles opportunités non par manque de talent, mais par hésitation. Atkinson vous encourage à avancer avec calme et dignité pour saisir ce que vos efforts méritent.",
+                              "ar": "يضيّع كثير من الأشخاص الأكفاء فرصاً حقيقية ليس بسبب نقص الموهبة، بل لأنهم يترددون على الهامش بانتظار الإذن. يدعوك أتكينسون إلى التقدم بثقة هادئة وكرامة لتأخذ نصيبك من التطور والفرص التي اجتهدت لأجلها."
+                        },
+                        {
+                              "en": "Claiming your own does not mean pushing others down or acting selfishly. The world of knowledge, creativity, and value is not a tiny pie where one person's gain requires another's loss. When you grow your abilities, you create more value for your family, community, and clients.",
+                              "fr": "Prendre sa place ne signifie pas écraser les autres. Le monde du savoir et de la valeur n'est pas limité : en développant vos compétences, vous créez plus de bien pour votre famille et votre entourage.",
+                              "ar": "أخذ حقك من الفرص لا يعني أبداً دفع الآخرين للخلف أو الأنانية. عالم المعرفة والإبداع والقيمة ليس كعكة صغيرة يخسر فيها أحد ليربح آخر؛ فعندما تطوّر قدراتك، تخلق قيمة أكبر لعائلتك ومجتمعك ومن تتعامل معهم."
+                        },
+                        {
+                              "en": "Stop shrinking yourself to fit old doubts. Apply for the opportunity, start the project, practice speaking the language out loud, and trust that readiness grows fastest while you are already in motion.",
+                              "fr": "Cessez de vous limiter à cause d'anciens doutes. Saisissez l'opportunité, démarrez le projet, parlez la langue à voix haute : la maîtrise grandit surtout dans l'action.",
+                              "ar": "توقف عن تصغير نفسك لتناسب شكوكك القديمة. تقدّم للفرصة، وابدأ المشروع، وتدرّب على التحدث باللغة بصوت مسموع، وثق أن الجاهزية تنمو بأسرع ما يمكن وأنت في حالة حركة وعمل."
+                        }
+                  ],
+                  "takeaway": {
+                        "en": "Identify one opportunity you have been hesitating to try, and take the first bold step toward it this week.",
+                        "fr": "Identifiez une opportunité devant laquelle vous hésitez et faites un premier pas courageux cette semaine.",
+                        "ar": "حدد فرصة واحدة كنت متردداً في خوضها، وخذ أول خطوة شجاعة نحوها هذا الأسبوع."
+                  }
+            },
+            {
+                  "title": {
+                        "en": "Law, Not Chance",
+                        "fr": "La loi de cause à effet, jamais le hasard",
+                        "ar": "قانون وسبب، وليس مجرد صدفة"
+                  },
+                  "paragraphs": [
+                        {
+                              "en": "In the closing chapter, Atkinson brings every lesson together into one liberating conclusion: life is governed by cause and effect, not blind luck. While you cannot control every unexpected twist, your long-term trajectory reflects the steady quality of your thoughts, habits, and actions.",
+                              "fr": "Dans ce dernier chapitre, Atkinson résume tout le livre en une conclusion libératrice : la vie obéit à la loi de cause à effet, pas au simple hasard. Votre trajectoire durable reflète la qualité constante de vos pensées et de vos actes.",
+                              "ar": "في الفصل الختامي، يجمع أتكينسون كل دروس الكتاب في خلاصة محرِّرة: الحياة محكومة بقانون السبب والنتيجة، لا بالحظ الأعمى. ومع أنك لا تستطيع التحكم في كل مفاجأة عابرة، فإن مسارك على المدى الطويل يعكس الجودة المستمرة لأفكارك وعاداتك وأفعالك."
+                        },
+                        {
+                              "en": "Blaming bad luck feels comforting for a minute, yet it leaves you powerless. Accepting that inner causes shape outer results gives you back the steering wheel. Every calm decision, every page studied, and every courageous step is a seed planted under an unbreakable law.",
+                              "fr": "Blâmer la malchance rassure un instant, mais rend impuissant. Accepter que vos causes intérieures façonnent vos résultats vous redonne les commandes. Chaque bonne décision et chaque page étudiée est une graine fiable.",
+                              "ar": "إلقاء اللوم على سوء الحظ قد يبدو مريحاً لدقيقة، لكنه يجردك من القوة. أما الإيمان بأن الأسباب الداخلية تصنع النتائج الخارجية فيعيد إليك زمام القيادة. كل قرار هادئ، وكل صفحة تتعلمها، وكل خطوة شجاعة، هي بذرة تُزرع وفق قانون لا يخطئ."
+                        },
+                        {
+                              "en": "Carry the spirit of this book forward simply: guard your mind, transmute fear into action, build empowering daily habits, and walk with steady faith. As you change what you think and do each day, you inevitably change what your life attracts.",
+                              "fr": "Gardez l'essentiel de ce livre au quotidien : protégez votre esprit, transformez la peur en action, cultivez de bonnes habitudes et avancez avec constance. En changeant vos pensées et vos actes, vous transformez ce que votre vie attire.",
+                              "ar": "احمل روح هذا الكتاب معك ببساطة: احرس عقلك، حوّل الخوف إلى عمل، ابنِ عادات يومية تقوّيك، وسِر بيقين وثبات. وكلما غيّرت ما تفكر فيه وما تفعله كل يوم، تغيّر حتماً ما تجذبه إليك في حياتك."
+                        }
+                  ],
+                  "takeaway": {
+                        "en": "Stop waiting for lucky breaks — become the steady cause of the growth, skills, and opportunities you seek.",
+                        "fr": "N'attendez plus la chance : devenez chaque jour la cause constante des progrès et des opportunités que vous cherchez.",
+                        "ar": "لا تنتظر ضربات الحظ — كن أنت السبب الثابت للتطور والمهارات والفرص التي تسعى إليها."
+                  }
+            }
+      ],
+      "vocab": [
+            {
+                  "word": "Dominant",
+                  "fr": "Dominant / Principal",
+                  "ar": "سائد / مهيمن",
+                  "note": {
+                        "en": "Most strong, frequent, or influential",
+                        "fr": "Le plus fort ou le plus fréquent",
+                        "ar": "الأقوى أو الأكثر تكراراً وتأثيراً"
+                  }
+            },
+            {
+                  "word": "Subconscious",
+                  "fr": "Subconscient",
+                  "ar": "العقل الباطن",
+                  "note": {
+                        "en": "The deeper part of the mind running habits",
+                        "fr": "La partie profonde qui gère les automatismes",
+                        "ar": "الجزء العميق من العقل المسؤول عن العادات"
+                  }
+            },
+            {
+                  "word": "Transmutation",
+                  "fr": "Transmutation",
+                  "ar": "التحويل",
+                  "note": {
+                        "en": "Changing one form of energy into a better one",
+                        "fr": "Transformer une énergie en une forme positive",
+                        "ar": "تبديل طاقة من شكل سلبي إلى شكل إيجابي"
+                  }
+            },
+            {
+                  "word": "Immunity",
+                  "fr": "Immunité",
+                  "ar": "مناعة / تحصين",
+                  "note": {
+                        "en": "Protection against harmful outside influences",
+                        "fr": "Protection contre les influences négatives",
+                        "ar": "حماية داخلية ضد المؤثرات السلبية"
+                  }
+            },
+            {
+                  "word": "Persistence",
+                  "fr": "Persévérance",
+                  "ar": "مثابرة / إصرار",
+                  "note": {
+                        "en": "Continuing steadily despite difficulty",
+                        "fr": "Continuer avec constance malgré les obstacles",
+                        "ar": "الاستمرار بثبات رغم الصعوبات"
+                  }
+            },
+            {
+                  "word": "Intention",
+                  "fr": "Intention",
+                  "ar": "نية / قصد واضح",
+                  "note": {
+                        "en": "A clear, deliberate aim guiding your choices",
+                        "fr": "Un but clair et réfléchi qui guide vos choix",
+                        "ar": "هدف واعٍ ومحدد يوجّه اختياراتك"
+                  }
+            },
+            {
+                  "word": "Vitality",
+                  "fr": "Vitalité",
+                  "ar": "حيوية / نشاط",
+                  "note": {
+                        "en": "Lively strength, energy, and enthusiasm",
+                        "fr": "Énergie vive et dynamisme intérieur",
+                        "ar": "طاقة متجددة ونشاط وحماس"
+                  }
+            },
+            {
+                  "word": "Trajectory",
+                  "fr": "Trajectoire",
+                  "ar": "مسار / اتجاه",
+                  "note": {
+                        "en": "The path something follows over time",
+                        "fr": "La direction suivie dans le temps",
+                        "ar": "الاتجاه الذي يسير فيه الإنسان مع الوقت"
+                  }
+            }
+      ],
+      "quiz": [
+            {
+                  "q": {
+                        "en": "How does Atkinson compare the conscious and subconscious mind?",
+                        "fr": "Comment Atkinson compare-t-il le conscient et le subconscient ?",
+                        "ar": "بماذا يشبّه أتكينسون العقل الواعي والعقل الباطن؟"
+                  },
+                  "options": [
+                        {
+                              "en": "A ship's captain giving repeated orders to the crew below deck",
+                              "fr": "Un capitaine donnant des ordres répétés à son équipage",
+                              "ar": "ربّان سفينة يعطي أوامر متكررة لطاقم البحارة"
+                        },
+                        {
+                              "en": "Two strangers who never communicate",
+                              "fr": "Deux inconnus qui ne se parlent jamais",
+                              "ar": "غريبين لا يتواصلان أبداً"
+                        },
+                        {
+                              "en": "A locked box that can never be changed",
+                              "fr": "Une boîte fermée impossible à modifier",
+                              "ar": "صندوق مغلق لا يمكن تغييره"
+                        }
+                  ],
+                  "answer": 0
+            },
+            {
+                  "q": {
+                        "en": "What is the wisest way to overcome a negative thought according to Chapter 7?",
+                        "fr": "Quelle est la meilleure façon de dépasser une pensée négative selon le chapitre 7 ?",
+                        "ar": "ما هي الطريقة الأكثر حكمة لتجاوز فكرة سلبية بحسب الفصل السابع؟"
+                  },
+                  "options": [
+                        {
+                              "en": "Fight it angrily all day",
+                              "fr": "La combattre avec colère toute la journée",
+                              "ar": "مصارعتها بغضب طوال اليوم"
+                        },
+                        {
+                              "en": "Transmute it by turning focus toward a constructive action or gratitude",
+                              "fr": "La transformer en tournant l'attention vers l'action ou la gratitude",
+                              "ar": "تحويلها بتوجيه التركيز نحو خطوة عملية أو الامتنان"
+                        },
+                        {
+                              "en": "Repeat the fear louder to friends",
+                              "fr": "Répéter sa peur plus fort autour de soi",
+                              "ar": "تكرار المخاوف بصوت أعلى للآخرين"
+                        }
+                  ],
+                  "answer": 1
+            },
+            {
+                  "q": {
+                        "en": "What three dynamic forces work together to turn an idea into real results?",
+                        "fr": "Quelles trois forces dynamiques transforment une idée en résultats concrets ?",
+                        "ar": "ما هي القوى الديناميكية الثلاث التي تحوّل الفكرة إلى نتائج ملموسة؟"
+                  },
+                  "options": [
+                        {
+                              "en": "Wishing, waiting, and luck",
+                              "fr": "Souhaiter, attendre et compter sur la chance",
+                              "ar": "التمني والانتظار والحظ"
+                        },
+                        {
+                              "en": "Focused desire, confident expectation, and persistent action",
+                              "fr": "Désir précis, attente confiante et action persévérante",
+                              "ar": "الرغبة المركّزة، التوقع الواثق، والعمل المثابر"
+                        },
+                        {
+                              "en": "Worry, perfectionism, and speed",
+                              "fr": "Inquiétude, perfectionnisme et précipitation",
+                              "ar": "القلق والمثالية والتسرع"
+                        }
+                  ],
+                  "answer": 1
+            },
+            {
+                  "q": {
+                        "en": "Why does learning a new skill feel awkward at first (Chapter 12)?",
+                        "fr": "Pourquoi apprendre une nouvelle compétence semble-t-il difficile au début (Chapitre 12) ?",
+                        "ar": "لماذا يبدو تعلم مهارة جديدة صعباً في البداية (الفصل 12)؟"
+                  },
+                  "options": [
+                        {
+                              "en": "Because your brain is clearing and building fresh new mental pathways",
+                              "fr": "Parce que le cerveau trace de nouvelles connexions mentales",
+                              "ar": "لأن دماغك يشق ويبني مسارات ذهنية جديدة"
+                        },
+                        {
+                              "en": "Because adults cannot learn anything new",
+                              "fr": "Parce que les adultes ne peuvent rien apprendre",
+                              "ar": "لأن الكبار لا يستطيعون تعلم شيء جديد"
+                        },
+                        {
+                              "en": "Because reading has no effect on the brain",
+                              "fr": "Parce que la lecture n'a aucun effet sur le cerveau",
+                              "ar": "لأن القراءة لا تؤثر في الدماغ"
+                        }
+                  ],
+                  "answer": 0
+            }
+      ]
+},
       {
         id: "meditations",
         category: "mindset",
@@ -1928,6 +2608,25 @@
           ${t("chapterLabel")} ${idx + 1}${completedArr.includes(idx) ? " ✓" : ""}
         </button>
       `).join("");
+      const sel = document.getElementById("chapter-select");
+      if (sel) {
+        sel.innerHTML = book.chapters.map((c, idx) => {
+          const mark = completedArr.includes(idx) ? " ✓" : "";
+          return `<option value="${idx}" ${idx === currentChapterIdx ? "selected" : ""}>${idx + 1}. ${c.title[state.lang]}${mark}</option>`;
+        }).join("");
+        sel.onchange = (e) => {
+          stopSpeech();
+          currentChapterIdx = Number(e.target.value);
+          state.lastChapter[book.id] = currentChapterIdx;
+          peekParagraphs.clear();
+          saveState();
+          renderChapterContent(book);
+        };
+      }
+      const activePill = pills.querySelector(".ch-pill.active");
+      if (activePill && activePill.scrollIntoView) {
+        activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
       pills.querySelectorAll(".ch-pill").forEach(btn => {
         btn.addEventListener("click", () => {
           stopSpeech();
